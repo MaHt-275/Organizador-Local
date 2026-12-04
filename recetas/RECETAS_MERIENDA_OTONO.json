@@ -1,0 +1,509 @@
+{
+  "temporada": "otoño",
+  "tipo_comida": "merienda",
+  "recetas": [
+    {
+      "nombre": "Avena tibia cocida con manzana, canela, leche y quesillo",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 422,
+      "proteina_g": 21,
+      "carbo_g": 61,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 180,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "manzana",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 70,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Cuece la avena con leche y manzana picada fina con canela 4 minutos hasta quedar cremosa. Sirve tibia con cubitos de quesillo fresco encima."
+    },
+    {
+      "nombre": "Panqueque tibio de avena, manzana rallada y 2 huevos con pera",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 414,
+      "proteina_g": 20,
+      "carbo_g": 54,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "manzana",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pera",
+          "cantidad": 120,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Mezcla 2 huevos batidos con avena, manzana rallada y canela; cocina en sartén antiadherente 4 min por lado y acompaña con láminas de pera fresca."
+    },
+    {
+      "nombre": "Bowl otoñal de yogurt, quesillo, uvas y avena tostada",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 397,
+      "proteina_g": 23,
+      "carbo_g": 57,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "uva",
+          "cantidad": 130,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Tuesta la avena 2 min en sartén seca. Mezcla yogurt natural con quesillo en cubos, uvas partidas por la mitad y corona con la avena tibia."
+    },
+    {
+      "nombre": "Compota rápida de pera tibia con yogurt, quesillo y avena",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 414,
+      "proteina_g": 24,
+      "carbo_g": 59,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "pera",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 35,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Saltea la pera en cubos con 2 cucharadas de agua y canela por 4 min hasta ablandar. Sirve tibia sobre yogurt con quesillo y avena."
+    },
+    {
+      "nombre": "Porridge tibio de avena con zapallo cocido, leche y 2 huevos duros aparte",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 427,
+      "proteina_g": 26,
+      "carbo_g": 40,
+      "grasa_g": 19,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 150,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla puré de zapallo cocido con avena, leche y canela al fuego por 4 min hasta espesar tipo crema tibia. Acompaña aparte con 2 huevos duros."
+    },
+    {
+      "nombre": "Batido otoñal de leche, yogurt, avena, plátano y zanahoria rallada",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 437,
+      "proteina_g": 18,
+      "carbo_g": 61,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "leche",
+          "cantidad": 240,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "platano",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 70,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Licúa leche, yogurt, avena, medio plátano, zanahoria rallada fina y una pizca de canela hasta lograr un batido estilo pastel de zanahoria."
+    },
+    {
+      "nombre": "Bowl cremoso de yogurt, quesillo, manzana, pera y avena",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 406,
+      "proteina_g": 25,
+      "carbo_g": 56,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "manzana",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pera",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 30,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Corta manzana y pera en cubos pequeños, mezcla con yogurt natural, quesillo desmenuzado, canela y avena tradicional."
+    },
+    {
+      "nombre": "Tostada tibia de marraqueta con pechuga de pavo, espinaca y palta",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 435,
+      "proteina_g": 30,
+      "carbo_g": 62,
+      "grasa_g": 8,
+      "ingredientes": [
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Tuesta la marraqueta, unta palta molida con limón y rellena con pechuga de pavo tibia y hojas frescas de espinaca."
+    },
+    {
+      "nombre": "Revuelto tibio de 2 huevos con espinaca, quesillo y manzana aparte",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 380,
+      "proteina_g": 32,
+      "carbo_g": 30,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "manzana",
+          "cantidad": 130,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Saltea cebolla y espinaca 2 min en sartén antiadherente, agrega 2 huevos y quesillo en cubos hasta cuajar. Acompaña con 1 manzana."
+    },
+    {
+      "nombre": "Pan tostado con pasta de garbanzos, zanahoria rallada y pechuga de pollo",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 461,
+      "proteina_g": 28,
+      "carbo_g": 78,
+      "grasa_g": 5,
+      "ingredientes": [
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 25,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Muele garbanzos cocidos con limón, ajo y agua tibia; unta sobre pan tostado y cubre con pechuga de pollo desmenuzada y zanahoria rallada."
+    },
+    {
+      "nombre": "Taza caliente de crema de zapallo con quesillo y 2 huevos duros",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 404,
+      "proteina_g": 34,
+      "carbo_g": 29,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 80,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Licúa zapallo y zanahoria cocidos con leche caliente y pimienta. Sirve bien caliente con cubos de quesillo y 2 huevos duros picados."
+    },
+    {
+      "nombre": "Bastones de apio y zanahoria con dip de yogurt, pollo y pan tostado",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 459,
+      "proteina_g": 28,
+      "carbo_g": 71,
+      "grasa_g": 8,
+      "ingredientes": [
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla yogurt con limón, ajo y orégano; sirve como dip junto a bastones de apio y zanahoria, pan tostado en tiras y pollo cocido en cubos."
+    },
+    {
+      "nombre": "Omelette rápido de 2 huevos con acelga, quesillo y pera aparte",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 383,
+      "proteina_g": 31,
+      "carbo_g": 32,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "pera",
+          "cantidad": 130,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Saltea acelga picada con cebolla 2 min, cubre con 2 huevos batidos y quesillo, dobla el omelette al cuajar y acompaña con una pera fresca."
+    },
+    {
+      "nombre": "Ensalada tibia de betarraga, manzana, pechuga de pavo y yogurt",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 371,
+      "proteina_g": 37,
+      "carbo_g": 45,
+      "grasa_g": 7,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "manzana",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Combina betarraga cocida tibia en cubos, manzana, apio en láminas y tiras de pechuga de pavo a la plancha. Adereza con yogurt, limón y pimienta."
+    }
+  ]
+}

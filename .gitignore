@@ -1,0 +1,23 @@
+# Datos personales y bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+condiciones_cuentas.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# Flutter / Android
+organizador_movil/build/
+organizador_movil/.dart_tool/
+organizador_movil/.flutter-plugins
+organizador_movil/.flutter-plugins-dependencies
+organizador_movil/android/.gradle/
+organizador_movil/android/local.properties
+*.apk

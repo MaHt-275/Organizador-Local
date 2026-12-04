@@ -1,0 +1,2156 @@
+{
+  "temporada": "primavera",
+  "tipo_comida": "almuerzo",
+  "recetas": [
+    {
+      "nombre": "Bowl primaveral de pollo, habas, quinoa y tomate",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 666,
+      "proteina_g": 62,
+      "carbo_g": 78,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece y pela las habas 6 min. Sirve quinoa cocida sobre espinaca fresca con tiras de pechuga a la plancha, habas, tomate en cubos, limón y aceite."
+    },
+    {
+      "nombre": "Pechuga de pollo al limón con alcachofa, arvejas y papas cocidas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 656,
+      "proteina_g": 59,
+      "carbo_g": 87,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece la alcachofa y rescata el fondo y hojas tiernas. Sella la pechuga con ajo y limón, saltea cebolla con arvejas y acompaña con papas cocidas."
+    },
+    {
+      "nombre": "Ensalada verde de pollo, frutillas, palta y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 634,
+      "proteina_g": 57,
+      "carbo_g": 68,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 65,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla lechuga y espinaca con quinoa fría, frutillas laminadas, cubos de palta y pechuga dorada a la plancha. Aliña con jugo de limón y pimienta."
+    },
+    {
+      "nombre": "Salteado primaveral de pollo, arvejas, zanahoria y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 688,
+      "proteina_g": 55,
+      "carbo_g": 87,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea cubos de pechuga con ajo y agua para desglasar; agrega zanahoria en bastones, zapallo italiano y arvejas precocidas. Sirve con arroz integral."
+    },
+    {
+      "nombre": "Pollo estilo mediterráneo con habas, zapallo italiano y puré de papas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 591,
+      "proteina_g": 58,
+      "carbo_g": 67,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 50,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Prepara puré ligero de papas con leche. Sella la pechuga con orégano y saltea aparte zapallo italiano con habas cocidas y peladas."
+    },
+    {
+      "nombre": "Bowl asiático ligero de pollo, brócoli, pepino y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 661,
+      "proteina_g": 53,
+      "carbo_g": 86,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cocina brócoli al vapor 4 min y dora tiras de pechuga con ajo y limón. Sirve sobre arroz integral con pepino en láminas y zanahoria rallada."
+    },
+    {
+      "nombre": "Pollo guisado con alcachofa, zanahoria, apio y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 687,
+      "proteina_g": 55,
+      "carbo_g": 95,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla, zanahoria y apio con pechuga trozada; suma el corazón de alcachofa picado y media taza de agua, cocina 15 min y sirve con arroz."
+    },
+    {
+      "nombre": "Pasta primavera saludable con pollo, habas, espinaca y limón",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 645,
+      "proteina_g": 59,
+      "carbo_g": 80,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "tallarines",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora tiras de pollo con ralladura y jugo de limón, agrega habas cocidas peladas y espinaca 2 min. Mezcla con tallarines al dente y un poco de su agua."
+    },
+    {
+      "nombre": "Ensalada tibia de pollo, arvejas, betarraga, papa y yogurt",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 612,
+      "proteina_g": 57,
+      "carbo_g": 76,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla papas y betarragas cocidas en cubos con arvejas y pechuga a la plancha. Adereza con yogurt natural batido con limón, sal y pimienta."
+    },
+    {
+      "nombre": "Trutro de pollo al horno o cacerola con habas, tomate y papas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 618,
+      "proteina_g": 52,
+      "carbo_g": 67,
+      "grasa_g": 19,
+      "ingredientes": [
+        {
+          "ingrediente": "trutro de pollo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora el trutro sin piel con cebolla y tomate picado; agrega papas y agua y cocina tapado 20 min. Incorpora habas cocidas peladas los últimos 3 min."
+    },
+    {
+      "nombre": "Pollo salteado con acelga, pimentón, porotos verdes y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 619,
+      "proteina_g": 56,
+      "carbo_g": 66,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pimenton",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de pechuga con pimentón, porotos verdes precocidos y acelga picada con ajo. Sirve junto con quinoa cocida."
+    },
+    {
+      "nombre": "Wok verde de pollo con coliflor, arvejas, repollo y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 676,
+      "proteina_g": 55,
+      "carbo_g": 88,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea a fuego vivo cubos de pechuga con coliflor picada fina, repollo en tiras y arvejas precocidas; aromatiza con limón y sirve con arroz."
+    },
+    {
+      "nombre": "Pechuga de pavo con ensalada primaveral de frutilla, espinaca y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 628,
+      "proteina_g": 60,
+      "carbo_g": 71,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla espinaca fresca, pepino en medias lunas, frutillas cortadas y quinoa fría. Corona con pechuga de pavo a la plancha, limón y aceite."
+    },
+    {
+      "nombre": "Salteado de pavo con habas, zapallo italiano y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 669,
+      "proteina_g": 61,
+      "carbo_g": 86,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora tiras de pavo con cebolla y zapallo italiano; agrega habas cocidas peladas y hierbas secas 2 min y sirve sobre arroz integral."
+    },
+    {
+      "nombre": "Pavo a la plancha con alcachofa, papas cocidas y salsa de yogurt",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 639,
+      "proteina_g": 63,
+      "carbo_g": 75,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cocina la alcachofa al vapor y prepara papas cocidas. Sella la pechuga de pavo y sirve todo con salsa fresca de yogurt, limón y ajo picado fino."
+    },
+    {
+      "nombre": "Bowl verde de pavo, arvejas, palta, lechuga y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 661,
+      "proteina_g": 60,
+      "carbo_g": 73,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Arma un bowl con lechuga picada, quinoa cocida, arvejas tibias, palta en cubos y tiras de pechuga de pavo sellada con limón."
+    },
+    {
+      "nombre": "Pechuga de pavo con ensalada fresca de kiwi, apio, pepino y papa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 564,
+      "proteina_g": 54,
+      "carbo_g": 71,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 240,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "kiwi",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Dora la pechuga de pavo al sartén desglasando con agua. Acompaña con papas cocidas y ensalada crujiente de apio, pepino y cubos de kiwi."
+    },
+    {
+      "nombre": "Guiso ligero de pavo, acelga, arvejas y papas en cubos",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 582,
+      "proteina_g": 60,
+      "carbo_g": 67,
+      "grasa_g": 9,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla y cubos de pavo; agrega papas y agua caliente 14 min, incorpora arvejas y acelga picada los últimos 4 minutos."
+    },
+    {
+      "nombre": "Tallarines integrales o comunes con pavo, brócoli, tomate y ajo",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 615,
+      "proteina_g": 59,
+      "carbo_g": 74,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "tallarines",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece los tallarines junto con los arbolitos de brócoli los últimos 3 min. Saltea pavo con ajo y tomate en cubos y mezcla todo al servir."
+    },
+    {
+      "nombre": "Pavo al sartén con ensalada de porotos verdes, tomate y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 639,
+      "proteina_g": 56,
+      "carbo_g": 80,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cocina la pechuga de pavo aliñada en sartén. Acompaña con arroz integral y ensalada fresca de porotos verdes cocidos, tomate y cebolla."
+    },
+    {
+      "nombre": "Posta magra salteada con habas, tomate y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 682,
+      "proteina_g": 53,
+      "carbo_g": 85,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de posta a fuego alto con cebolla y tomate en gajos; suma habas cocidas peladas al final y sirve sobre arroz integral."
+    },
+    {
+      "nombre": "Posta a la plancha con alcachofa, zanahoria y papas al vapor",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 628,
+      "proteina_g": 53,
+      "carbo_g": 79,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cocina alcachofa, papas y zanahorias al vapor y aliña con limón y aceite. Sirve junto con un bistec de posta sellado a la plancha."
+    },
+    {
+      "nombre": "Bowl primaveral de posta, quinoa, espinaca, arvejas y palta",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 655,
+      "proteina_g": 53,
+      "carbo_g": 70,
+      "grasa_g": 20,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Arma una base de espinaca y quinoa cocida, suma arvejas, palta en cubos y tiras de posta a la plancha con jugo de limón."
+    },
+    {
+      "nombre": "Guiso primaveral de posta con arvejas, zanahoria y papas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 621,
+      "proteina_g": 51,
+      "carbo_g": 72,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cubos de posta con cebolla y zanahoria; agrega papas en cubos y agua y cocina 25 min, incorporando las arvejas los últimos 5 minutos."
+    },
+    {
+      "nombre": "Ensalada completa de posta a la plancha, betarraga, lechuga y papa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 591,
+      "proteina_g": 49,
+      "carbo_g": 69,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 240,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Sirve lechuga fresca, papas y betarragas cocidas en cubos con cebolla amortiguada y láminas de posta a la plancha; aliña con limón y aceite."
+    },
+    {
+      "nombre": "Salteado de carne molida magra con porotos verdes, pimentón y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 611,
+      "proteina_g": 43,
+      "carbo_g": 68,
+      "grasa_g": 19,
+      "ingredientes": [
+        {
+          "ingrediente": "carne molida",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pimenton",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 120,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Dora la carne molida sin aceite extra con pimentón y ajo; suma porotos verdes precocidos y tomate picado 5 min y sirve sobre quinoa."
+    },
+    {
+      "nombre": "Posta al sartén con ensalada verde de pepino, apio y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 649,
+      "proteina_g": 49,
+      "carbo_g": 78,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Cocina la posta en tiras con orégano y limón. Acompaña con arroz integral y ensalada bien crujiente de lechuga, apio y pepino."
+    },
+    {
+      "nombre": "Carne molida con salsa de tomate natural, coliflor y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 627,
+      "proteina_g": 39,
+      "carbo_g": 79,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "carne molida",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Sofríe cebolla con la carne molida, añade salsa de tomate y arbolitos chicos de coliflor; cocina tapado 12 min y sirve con arroz integral."
+    },
+    {
+      "nombre": "Pulpa de cerdo salteada con arvejas, zapallo italiano y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 691,
+      "proteina_g": 55,
+      "carbo_g": 73,
+      "grasa_g": 21,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cubos de pulpa de cerdo con ajo, suma zapallo italiano en medias lunas y arvejas precocidas; termina con limón y sirve sobre quinoa."
+    },
+    {
+      "nombre": "Filete de pulpa de cerdo con ensalada de habas, tomate y papas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 594,
+      "proteina_g": 50,
+      "carbo_g": 67,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sella los filetes de cerdo magro al sartén desglasando con agua. Acompaña con papas cocidas y ensalada fresca de habas peladas, tomate y cebolla."
+    },
+    {
+      "nombre": "Bowl fresco de pulpa de cerdo, arroz integral, naranja y repollo",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 710,
+      "proteina_g": 46,
+      "carbo_g": 94,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de cerdo con un chorro del jugo de naranja; sirve sobre arroz integral con gajos de naranja, repollo fino y zanahoria rallada."
+    },
+    {
+      "nombre": "Pulpa de cerdo a la plancha con alcachofa, espinaca y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 700,
+      "proteina_g": 53,
+      "carbo_g": 90,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece la alcachofa y saltea la espinaca con ajo 2 min. Sirve con pulpa de cerdo sellada con limón y una porción moderada de arroz."
+    },
+    {
+      "nombre": "Salteado ligero de pulpa de cerdo, porotos verdes, zanahoria y tallarines",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 636,
+      "proteina_g": 47,
+      "carbo_g": 76,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tallarines",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de pulpa de cerdo con zanahoria en juliana y porotos verdes precocidos; integra los tallarines cocidos con un toque de limón."
+    },
+    {
+      "nombre": "Pulpa de cerdo con ensalada primaveral de frutilla, lechuga y papas",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 583,
+      "proteina_g": 47,
+      "carbo_g": 65,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 240,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Cocina la pulpa de cerdo en sartén bien caliente. Acompaña con papas cocidas y ensalada de lechuga, pepino y frutillas con limón y aceite."
+    },
+    {
+      "nombre": "Ensalada fresca de habas, lentejas, tomate, cebolla y quesillo",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 600,
+      "proteina_g": 46,
+      "carbo_g": 92,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "lentejas",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla lentejas cocidas y habas peladas frías con tomate en cubos, cebolla amortiguada y quesillo; aliña con jugo de limón y aceite."
+    },
+    {
+      "nombre": "Bowl mediterráneo de garbanzos, alcachofa, espinaca y huevo duro",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 638,
+      "proteina_g": 43,
+      "carbo_g": 88,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Sirve garbanzos cocidos sobre espinaca fresca con alcachofa cocida trozada, tomate en cubos y 2 huevos duros. Aliña con limón y orégano."
+    },
+    {
+      "nombre": "Guiso verde de lentejas con arvejas, acelga y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 688,
+      "proteina_g": 35,
+      "carbo_g": 123,
+      "grasa_g": 8,
+      "ingredientes": [
+        {
+          "ingrediente": "lentejas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece lentejas con sofrito de cebolla y arroz integral; añade arvejas y acelga picada los últimos 5 minutos hasta quedar jugoso."
+    },
+    {
+      "nombre": "Ensalada proteica de porotos, porotos verdes, tomate y 2 huevos",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 639,
+      "proteina_g": 42,
+      "carbo_g": 82,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "porotos",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Combina porotos cocidos fríos con porotos verdes al dente, tomate, cebolla amortiguada y 2 huevos duros; aliña con limón y aceite."
+    },
+    {
+      "nombre": "Garbanzos salteados con brócoli, espinaca, limón y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 686,
+      "proteina_g": 34,
+      "carbo_g": 112,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 65,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea garbanzos cocidos con ajo, comino, brócoli precocido y espinaca; sirve sobre quinoa cocida con bastante jugo de limón."
+    },
+    {
+      "nombre": "Bowl primaveral de porotos, habas, palta, pepino y pechuga de pavo",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 554,
+      "proteina_g": 54,
+      "carbo_g": 71,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "porotos",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla porotos cocidos, habas peladas, pepino en cubos y palta; corona con tiras de pechuga de pavo a la plancha y jugo de limón."
+    },
+    {
+      "nombre": "Croquetas al sartén de garbanzos y avena con ensalada de apio y betarraga",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 725,
+      "proteina_g": 36,
+      "carbo_g": 98,
+      "grasa_g": 23,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 30,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Muele garbanzos cocidos con avena, huevo, comino y ajo; forma croquetas y dóralas en sartén. Sirve con ensalada de betarraga, apio y yogurt."
+    },
+    {
+      "nombre": "Lentejas primaverales con pechuga de pollo, zapallo italiano y zanahoria",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 600,
+      "proteina_g": 56,
+      "carbo_g": 73,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "lentejas",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece lentejas con cebolla y zanahoria en cubos; añade zapallo italiano y cubos de pechuga dorada en los últimos 8 minutos."
+    },
+    {
+      "nombre": "Ensalada tibia de porotos, coliflor dorada, zanahoria y quesillo",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 576,
+      "proteina_g": 43,
+      "carbo_g": 84,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "porotos",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora trocitos de coliflor con curry o pimentón en sartén. Mezcla con porotos cocidos tibios, zanahoria rallada, espinaca y quesillo."
+    },
+    {
+      "nombre": "Guiso ligero de garbanzos con arvejas, salsa de tomate y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 716,
+      "proteina_g": 29,
+      "carbo_g": 126,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla, añade garbanzos cocidos, arvejas y salsa de tomate con agua y cocina 12 min. Sirve acompañado de arroz blanco."
+    },
+    {
+      "nombre": "Tortilla primaveral de 3 huevos, habas, arvejas y papa con lechuga",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 636,
+      "proteina_g": 42,
+      "carbo_g": 70,
+      "grasa_g": 24,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 3,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece papas en cubos chicos, habas peladas y arvejas; mezcla con 3 huevos batidos, cuaja en sartén por ambos lados y sirve con lechuga."
+    },
+    {
+      "nombre": "Bowl de quinoa, quesillo, alcachofa, habas y 2 huevos duros",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 719,
+      "proteina_g": 53,
+      "carbo_g": 92,
+      "grasa_g": 20,
+      "ingredientes": [
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 65,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Combina quinoa cocida con alcachofa cocida, habas peladas, cubos de quesillo y 2 huevos duros; termina con jugo de limón y pimienta."
+    },
+    {
+      "nombre": "Revuelto verde de huevos, espinaca, arvejas y quesillo con arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 700,
+      "proteina_g": 45,
+      "carbo_g": 78,
+      "grasa_g": 23,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea espinaca y arvejas 3 min, agrega 2 huevos batidos y cubos de quesillo hasta cuajar cremoso. Sirve con arroz integral cocido."
+    },
+    {
+      "nombre": "Ensalada tibia de papa, alcachofa, porotos verdes, quesillo y 2 huevos",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 657,
+      "proteina_g": 44,
+      "carbo_g": 83,
+      "grasa_g": 21,
+      "ingredientes": [
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Cuece papas, alcachofa y porotos verdes al vapor; mezcla tibio con cubos de quesillo, 2 huevos duros, limón y un hilo de aceite."
+    },
+    {
+      "nombre": "Arroz integral salteado con habas, brócoli, 3 huevos y zanahoria",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 737,
+      "proteina_g": 41,
+      "carbo_g": 92,
+      "grasa_g": 26,
+      "ingredientes": [
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 3,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea brócoli picado fino, zanahoria y habas peladas; revuelve 3 huevos en el sartén e integra arroz integral cocido con ajo."
+    },
+    {
+      "nombre": "Sándwich de marraqueta, quesillo, 2 huevos, palta y ensalada de frutilla",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 662,
+      "proteina_g": 39,
+      "carbo_g": 78,
+      "grasa_g": 23,
+      "ingredientes": [
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Tuesta el pan, unta palta con limón y rellena con quesillo, 2 huevos revueltos cremosos y espinaca. Acompaña con ensalada fresca de lechuga y frutillas."
+    }
+  ]
+}

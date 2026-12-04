@@ -1,0 +1,841 @@
+{
+  "temporada": "verano",
+  "tipo_comida": "cena",
+  "recetas": [
+    {
+      "nombre": "Ensalada griega ligera de pechuga de pollo, pepino, tomate, quesillo y yogurt",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 446,
+      "proteina_g": 58,
+      "carbo_g": 27,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Sella la pechuga en cubos con orégano y limón. Sirve fría o tibia sobre tomate, pepino, cebolla amortiguada, quesillo y salsa de yogurt."
+    },
+    {
+      "nombre": "Salteado veraniego de pechuga de pollo con porotos verdes, pimentón y papas",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 469,
+      "proteina_g": 48,
+      "carbo_g": 48,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pimenton",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de pechuga con ajo, pimentón y porotos verdes precocidos desglasando con agua. Acompaña con papas cocidas en cubos."
+    },
+    {
+      "nombre": "Ensalada fresca de pollo a la plancha, sandía, pepino, lechuga y quesillo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 466,
+      "proteina_g": 57,
+      "carbo_g": 32,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "sandia",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Arma un bowl frío con lechuga, cubos de sandía, pepino y quesillo fresco; corona con tiras de pechuga a la plancha, limón y aceite."
+    },
+    {
+      "nombre": "Bowl nocturno ligero de pollo, zapallo italiano, choclo y palta",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 457,
+      "proteina_g": 49,
+      "carbo_g": 39,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "choclo",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Saltea cubos de pechuga y zapallo italiano con comino y agua. Sirve con granos de choclo cocido, tomate en cubos, palta y limón."
+    },
+    {
+      "nombre": "Pollo salteado estilo caprese con tomate, espinaca, quesillo y quinoa",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 530,
+      "proteina_g": 57,
+      "carbo_g": 41,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora tiras de pechuga con ajo y orégano; agrega tomate en cubos y espinaca 2 min. Sirve con quinoa cocida y cubos de quesillo encima."
+    },
+    {
+      "nombre": "Pechuga de pavo a la plancha con ensalada chilena y papas cocidas",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 477,
+      "proteina_g": 50,
+      "carbo_g": 52,
+      "grasa_g": 9,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cocina la pechuga de pavo en sartén desglasando con agua y limón. Acompaña con papas cocidas y ensalada fresca de tomate y cebolla."
+    },
+    {
+      "nombre": "Salteado ligero de pavo con zapallo italiano, betarraga y arroz integral",
+      "tipo_comida": "cena",
+      "energia": "normal",
+      "kcal": 523,
+      "proteina_g": 51,
+      "carbo_g": 57,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de pechuga de pavo con zapallo italiano y ajo. Sirve con una porción moderada de arroz integral y betarraga cocida al limón."
+    },
+    {
+      "nombre": "Ensalada fresca de pavo, durazno, lechuga, pepino y quesillo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 466,
+      "proteina_g": 61,
+      "carbo_g": 32,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "durazno",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Combina lechuga, pepino en medias lunas, gajos de durazno fresco y cubos de quesillo; corona con pechuga de pavo dorada, limón y aceite."
+    },
+    {
+      "nombre": "Tacos de hoja de lechuga con pechuga de pavo, palta, tomate y choclo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 452,
+      "proteina_g": 52,
+      "carbo_g": 38,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "choclo",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Saltea cubitos de pavo con comino y pimentón en polvo; rellena hojas grandes de lechuga con el pavo, choclo, tomate en cubos, palta y limón."
+    },
+    {
+      "nombre": "Bistec de posta a la plancha con ensalada de porotos verdes, tomate y palta",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 421,
+      "proteina_g": 43,
+      "carbo_g": 28,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Sella el bistec de posta vuelta y vuelta en sartén caliente. Acompaña con ensalada de porotos verdes cocidos, tomate, palta y limón."
+    },
+    {
+      "nombre": "Zapallo italiano relleno rápido al sartén con carne molida, salsa de tomate y quesillo",
+      "tipo_comida": "cena",
+      "energia": "normal",
+      "kcal": 460,
+      "proteina_g": 46,
+      "carbo_g": 26,
+      "grasa_g": 19,
+      "ingredientes": [
+        {
+          "ingrediente": "carne molida",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 250,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 80,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Ahueca el zapallo italiano y cuécelo al vapor 6 min. Saltea su pulpa con cebolla, carne molida y salsa de tomate; rellena y derrite quesillo tapado."
+    },
+    {
+      "nombre": "Salteado nocturno de posta con pimentón, repollo y papa cocida",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 488,
+      "proteina_g": 43,
+      "carbo_g": 49,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pimenton",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de posta a fuego alto con ajo, cebolla, pimentón y repollo en tiras por 6 min. Sirve con papas cocidas."
+    },
+    {
+      "nombre": "Pulpa de cerdo a la plancha con ensalada de melón, pepino, palta y lechuga",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 441,
+      "proteina_g": 42,
+      "carbo_g": 34,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "melon",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Cocina filetes de pulpa de cerdo magra al sartén con limón y pimienta. Sirve con ensalada fría de lechuga, pepino, cubos de melón y palta."
+    },
+    {
+      "nombre": "Salteado veraniego de pulpa de cerdo, zapallo italiano, tomate y quinoa",
+      "tipo_comida": "cena",
+      "energia": "normal",
+      "kcal": 513,
+      "proteina_g": 44,
+      "carbo_g": 43,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora tiras de pulpa de cerdo con ajo, suma zapallo italiano en medias lunas y tomate picado 5 min. Sirve junto con quinoa cocida."
+    },
+    {
+      "nombre": "Ensalada fría nocturna de garbanzos, pepino, pimentón y pechuga de pollo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 475,
+      "proteina_g": 43,
+      "carbo_g": 52,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "pimenton",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Mezcla garbanzos cocidos fríos con pepino, pimentón y tomate en cubitos, pechuga cocida desmenuzada, jugo de limón y aceite."
+    },
+    {
+      "nombre": "Bowl frío de lentejas, betarraga, espinaca, quesillo y huevo duro",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 557,
+      "proteina_g": 42,
+      "carbo_g": 67,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "lentejas",
+          "cantidad": 65,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sirve lentejas cocidas frías sobre espinaca con betarraga en cubos, quesillo fresco y 1 huevo duro en cuartos; aliña con limón y aceite."
+    },
+    {
+      "nombre": "Ensalada ligera de porotos, choclo, tomate, cebolla y pechuga de pavo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 531,
+      "proteina_g": 50,
+      "carbo_g": 69,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "porotos",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "choclo",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Combina porotos cocidos fríos con choclo desgranado, tomate, cebolla amortiguada y tiras de pechuga de pavo a la plancha con limón."
+    },
+    {
+      "nombre": "Omelette veraniego de 3 huevos con porotos verdes, tomate y quesillo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 427,
+      "proteina_g": 40,
+      "carbo_g": 21,
+      "grasa_g": 21,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 3,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Saltea porotos verdes cocidos y tomate picado 2 min en sartén antiadherente; cubre con 3 huevos batidos y cubos de quesillo, cuaja tapado y dobla."
+    },
+    {
+      "nombre": "Tortilla ligera de zapallo italiano, pimentón, quesillo y 3 huevos con ensalada verde",
+      "tipo_comida": "cena",
+      "energia": "normal",
+      "kcal": 417,
+      "proteina_g": 39,
+      "carbo_g": 20,
+      "grasa_g": 21,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 3,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pimenton",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Saltea zapallo italiano en medias lunas y pimentón con un chorrito de agua en sartén antiadherente; mezcla con 3 huevos batidos y quesillo, cuaja tapado y sirve con lechuga."
+    },
+    {
+      "nombre": "Ensalada tibia de quinoa, 2 huevos duros, quesillo, pepino y palta",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 545,
+      "proteina_g": 38,
+      "carbo_g": 50,
+      "grasa_g": 23,
+      "ingredientes": [
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla quinoa cocida con pepino y tomate en cubos, quesillo fresco, palta y 2 huevos duros; termina con jugo de limón y pimienta."
+    }
+  ]
+}

@@ -1,0 +1,861 @@
+{
+  "temporada": "primavera",
+  "tipo_comida": "cena",
+  "recetas": [
+    {
+      "nombre": "Pechuga de pollo a la plancha con habas, tomate, palta y lechuga",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 513,
+      "proteina_g": 56,
+      "carbo_g": 42,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sella la pechuga en sartén con ajo y orégano. Sirve sobre cama de lechuga con habas cocidas peladas, tomate en cubos, palta, limón y aceite."
+    },
+    {
+      "nombre": "Ensalada nocturna de pollo, alcachofa, apio, quesillo y yogurt al limón",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 503,
+      "proteina_g": 62,
+      "carbo_g": 42,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Combina corazón y hojas tiernas de alcachofa cocida con apio en láminas, cubos de quesillo y tiras de pechuga a la plancha. Aliña con yogurt y limón."
+    },
+    {
+      "nombre": "Salteado primaveral ligero de pollo, arvejas, zapallo italiano y papas cocidas",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 492,
+      "proteina_g": 51,
+      "carbo_g": 47,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea cubos de pechuga con ajo y agua para desglasar; agrega zapallo italiano y arvejas precocidas 4 min y sirve con papas cocidas."
+    },
+    {
+      "nombre": "Bowl verde de pollo, espinaca, frutillas, pepino y quinoa",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 509,
+      "proteina_g": 50,
+      "carbo_g": 51,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Monta espinaca fresca, pepino en medias lunas, quinoa fría y frutillas laminadas; corona con pechuga a la plancha, limón y aceite."
+    },
+    {
+      "nombre": "Salteado asiático nocturno de pollo con brócoli, zanahoria y arroz integral",
+      "tipo_comida": "cena",
+      "energia": "normal",
+      "kcal": 545,
+      "proteina_g": 50,
+      "carbo_g": 61,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea a fuego alto tiras de pollo con ajo, brócoli precocido y zanahoria en juliana con jugo de limón; acompaña con arroz integral."
+    },
+    {
+      "nombre": "Pechuga de pavo a la plancha con alcachofa, porotos verdes y papa cocida",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 528,
+      "proteina_g": 57,
+      "carbo_g": 64,
+      "grasa_g": 9,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece alcachofa, porotos verdes y papa al vapor; aliña con limón y aceite y sirve junto con pechuga de pavo sellada a la plancha."
+    },
+    {
+      "nombre": "Ensalada primaveral nocturna de pavo, habas, pepino, tomate y quesillo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 477,
+      "proteina_g": 63,
+      "carbo_g": 36,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Mezcla habas peladas, pepino, tomate y quesillo en cubos; agrega tiras de pechuga de pavo a la plancha y adereza con limón y aceite."
+    },
+    {
+      "nombre": "Salteado de pavo con arvejas, acelga, cebolla y quinoa",
+      "tipo_comida": "cena",
+      "energia": "normal",
+      "kcal": 541,
+      "proteina_g": 58,
+      "carbo_g": 52,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora tiras de pavo con cebolla y ajo; incorpora arvejas precocidas y acelga picada 3 min y sirve junto con quinoa cocida."
+    },
+    {
+      "nombre": "Bowl fresco de pechuga de pavo, kiwi, espinaca, palta y yogurt",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 518,
+      "proteina_g": 58,
+      "carbo_g": 41,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "kiwi",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Sirve lechuga y espinaca con láminas de kiwi, cubos de palta y pechuga de pavo dorada; aliña con yogurt natural batido con limón."
+    },
+    {
+      "nombre": "Salteado primaveral de posta con arvejas, zapallo italiano y papa cocida",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 497,
+      "proteina_g": 47,
+      "carbo_g": 46,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo italiano",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de posta a fuego alto con ajo, zapallo italiano en medias lunas y arvejas precocidas; sirve caliente con papas cocidas."
+    },
+    {
+      "nombre": "Posta a la plancha con ensalada de alcachofa, tomate, apio y palta",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 470,
+      "proteina_g": 48,
+      "carbo_g": 42,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Sella el bistec de posta vuelta y vuelta en sartén caliente. Acompaña con alcachofa cocida, tomate, apio y palta aliñados con limón."
+    },
+    {
+      "nombre": "Guiso rápido nocturno de carne molida, habas, espinaca y salsa de tomate",
+      "tipo_comida": "cena",
+      "energia": "normal",
+      "kcal": 483,
+      "proteina_g": 45,
+      "carbo_g": 44,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "carne molida",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Sofríe cebolla, zanahoria rallada y carne molida sin aceite extra; suma salsa de tomate y habas peladas 8 min e integra espinaca al apagar."
+    },
+    {
+      "nombre": "Pulpa de cerdo a la plancha con ensalada de frutilla, espinaca, pepino y papa",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 496,
+      "proteina_g": 44,
+      "carbo_g": 48,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sella filetes de pulpa de cerdo con pimienta y limón. Acompaña con papas cocidas y ensalada fresca de espinaca, pepino y frutillas."
+    },
+    {
+      "nombre": "Salteado ligero de pulpa de cerdo con habas, brócoli y arroz integral",
+      "tipo_comida": "cena",
+      "energia": "normal",
+      "kcal": 542,
+      "proteina_g": 44,
+      "carbo_g": 62,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora tiras de pulpa de cerdo con ajo, suma brócoli precocido y habas peladas 4 min con jugo de limón; sirve con arroz integral."
+    },
+    {
+      "nombre": "Ensalada tibia primaveral de lentejas, arvejas, quesillo y huevo duro",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 549,
+      "proteina_g": 42,
+      "carbo_g": 64,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "lentejas",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Mezcla lentejas cocidas tibias con arvejas, tomate en cubos, quesillo fresco y 1 huevo duro en cuartos; aliña con limón y aceite."
+    },
+    {
+      "nombre": "Bowl nocturno de garbanzos, alcachofa, tomate y pechuga de pavo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 506,
+      "proteina_g": 53,
+      "carbo_g": 69,
+      "grasa_g": 7,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Combina garbanzos cocidos, alcachofa trozada, espinaca fresca, tomate y tiras de pechuga de pavo a la plancha; aliña con jugo de limón."
+    },
+    {
+      "nombre": "Ensalada verde de porotos, habas, pepino y pechuga de pollo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 521,
+      "proteina_g": 53,
+      "carbo_g": 63,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "porotos",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pepino",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sirve porotos cocidos fríos y habas peladas sobre lechuga con pepino en cubos y pollo a la plancha desmenuzado; aliña con limón y aceite."
+    },
+    {
+      "nombre": "Omelette primaveral de 3 huevos con habas, arvejas y quesillo",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 518,
+      "proteina_g": 49,
+      "carbo_g": 35,
+      "grasa_g": 22,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 3,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 80,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Saltea habas peladas, arvejas y espinaca 2 min en sartén antiadherente; cubre con 3 huevos batidos y quesillo, cuaja tapado y dobla."
+    },
+    {
+      "nombre": "Ensalada nocturna de alcachofa, 2 huevos duros, quesillo, betarraga y papa",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 548,
+      "proteina_g": 41,
+      "carbo_g": 68,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Combina alcachofa cocida, papas y betarraga en cubos con quesillo fresco y 2 huevos duros; termina con jugo de limón y pimienta."
+    },
+    {
+      "nombre": "Revuelto ligero de 3 huevos con porotos verdes, quesillo, coliflor y naranja aparte",
+      "tipo_comida": "cena",
+      "energia": "baja",
+      "kcal": 464,
+      "proteina_g": 40,
+      "carbo_g": 31,
+      "grasa_g": 21,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 3,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "porotos verdes",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Saltea coliflor precocida picada fina y porotos verdes 3 min en sartén antiadherente; agrega 3 huevos y quesillo hasta cuajar. Acompaña con media naranja."
+    }
+  ]
+}

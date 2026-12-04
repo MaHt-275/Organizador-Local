@@ -1,0 +1,2136 @@
+{
+  "temporada": "invierno",
+  "tipo_comida": "almuerzo",
+  "recetas": [
+    {
+      "nombre": "Sopa invernal de pollo, quinoa, apio y zanahoria",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 629,
+      "proteina_g": 56,
+      "carbo_g": 68,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla, zanahoria y apio con ajo; agrega caldo, cubos de pechuga y quinoa lavada, cocina 15 min y suma espinaca al apagar."
+    },
+    {
+      "nombre": "Estofado hindú de pollo al curry con coliflor, espinaca y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 696,
+      "proteina_g": 58,
+      "carbo_g": 80,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cebolla y pollo con curry y cúrcuma; agrega coliflor y media taza de agua 12 min, apaga, mezcla el yogurt y la espinaca y sirve con arroz integral."
+    },
+    {
+      "nombre": "Pollo asado al sartén con puré rústico de zapallo, papa y brócoli",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 578,
+      "proteina_g": 55,
+      "carbo_g": 64,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 50,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece zapallo y papa y muélelos con leche y nuez moscada. Sella la pechuga con romero o tomillo y acompaña con brócoli al vapor."
+    },
+    {
+      "nombre": "Guiso tibio de pollo, acelga, zanahoria y avena salada tipo risotto",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 604,
+      "proteina_g": 54,
+      "carbo_g": 64,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla, zanahoria rallada y cubos de pechuga; añade avena tradicional y caldo caliente, cocina 6 min revolviendo y suma acelga picada."
+    },
+    {
+      "nombre": "Pollo a la naranja y mandarina con brócoli y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 676,
+      "proteina_g": 52,
+      "carbo_g": 90,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "mandarina",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sella tiras de pechuga con ajo, desglasa con el jugo de naranja y reduce 5 min. Sirve con arroz integral, brócoli al vapor y gajos de mandarina."
+    },
+    {
+      "nombre": "Trutro de pollo estofado con repollo, manzana y papas cocidas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 597,
+      "proteina_g": 45,
+      "carbo_g": 68,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "trutro de pollo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "manzana",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora el trutro sin piel con cebolla, añade repollo en tiras, gajos de manzana y agua; guisa tapado 22 min y acompaña con papas cocidas."
+    },
+    {
+      "nombre": "Crema caliente de coliflor y apio con pollo desmenuzado y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 633,
+      "proteina_g": 58,
+      "carbo_g": 62,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 80,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece coliflor y apio y licúa con leche caliente y pimienta. Sirve en plato hondo con quinoa cocida y pechuga de pollo cocida desmenuzada."
+    },
+    {
+      "nombre": "Bowl caliente de pollo, betarraga asada, repollo y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 670,
+      "proteina_g": 52,
+      "carbo_g": 87,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Monta arroz integral caliente con betarraga cocida en cubos, repollo salteado 3 min, pechuga a la plancha, palta y jugo de limón."
+    },
+    {
+      "nombre": "Pollo a la cazadora con salsa de tomate, apio, zanahoria y papas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 607,
+      "proteina_g": 45,
+      "carbo_g": 66,
+      "grasa_g": 19,
+      "ingredientes": [
+        {
+          "ingrediente": "trutro de pollo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora el trutro sin piel con cebolla, apio y zanahoria; añade salsa de tomate, orégano y papas en trozos, y cocina tapado 25 minutos."
+    },
+    {
+      "nombre": "Wok invernal de pollo con repollo, espinaca, zanahoria y tallarines",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 621,
+      "proteina_g": 53,
+      "carbo_g": 77,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "tallarines",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de pechuga con ajo, zanahoria en juliana y repollo; incorpora espinaca y tallarines cocidos 2 min con jugo de limón."
+    },
+    {
+      "nombre": "Caldo especiado estilo ramen casero de pollo, acelga y huevo",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 664,
+      "proteina_g": 54,
+      "carbo_g": 73,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tallarines",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Hierve caldo con ajo, cebolla y zanahoria; añade tallarines y acelga picada 6 min. Sirve con pechuga a la plancha laminada y 1 huevo cocido."
+    },
+    {
+      "nombre": "Pollo al limón y ajo con arroz, brócoli y ensalada de naranja",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 682,
+      "proteina_g": 52,
+      "carbo_g": 95,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora la pechuga con ajo y limón y cuece el brócoli al vapor. Sirve con arroz caliente y gajos frescos de naranja aparte."
+    },
+    {
+      "nombre": "Sopa cremosa de zapallo y pavo desmenuzado con quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 643,
+      "proteina_g": 58,
+      "carbo_g": 76,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 260,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece zapallo, zanahoria y cebolla y licúa hasta lograr crema espesa. Sirve caliente con quinoa cocida y pechuga de pavo cocida en tiras."
+    },
+    {
+      "nombre": "Estofado invernal de pavo con coliflor, zanahoria y papas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 552,
+      "proteina_g": 55,
+      "carbo_g": 65,
+      "grasa_g": 9,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 230,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cubos de pavo con cebolla y ajo; añade papas, zanahoria y caldo y cocina 15 min, sumando la coliflor en los últimos 7 minutos."
+    },
+    {
+      "nombre": "Pechuga de pavo glaseada en mandarina con brócoli y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 677,
+      "proteina_g": 60,
+      "carbo_g": 83,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "mandarina",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sella la pechuga de pavo y desglasa con el jugo de 1 mandarina; sirve sobre quinoa cocida con brócoli al vapor y los gajos de la otra mandarina."
+    },
+    {
+      "nombre": "Guiso reconfortante de pavo, repollo, salsa de tomate y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 647,
+      "proteina_g": 54,
+      "carbo_g": 84,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla y cubos de pavo con pimentón en polvo, agrega repollo en tiras y salsa de tomate con agua; cocina 15 min y sirve con arroz integral."
+    },
+    {
+      "nombre": "Pavo a la plancha con puré de zapallo, papa y acelga salteada",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 540,
+      "proteina_g": 56,
+      "carbo_g": 59,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 50,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Haz puré de zapallo y papa con leche; saltea acelga con ajo 3 min y sirve junto con filetes de pechuga de pavo a la plancha."
+    },
+    {
+      "nombre": "Bowl invernal de pavo, espinaca salteada, betarraga, kiwi y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 667,
+      "proteina_g": 55,
+      "carbo_g": 89,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "kiwi",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sirve arroz integral caliente con espinaca salteada al ajo, betarraga cocida, pechuga de pavo en tiras y rodajas de kiwi al costado."
+    },
+    {
+      "nombre": "Sopa de pavo, avena tradicional, apio y zanahoria",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 598,
+      "proteina_g": 57,
+      "carbo_g": 63,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Hierve cubos de pavo con cebolla, apio y zanahoria 10 min; agrega avena tradicional y cocina 5 min más hasta lograr una sopa espesa y nutritiva."
+    },
+    {
+      "nombre": "Salteado de pavo, brócoli, coliflor, yogurt y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 637,
+      "proteina_g": 59,
+      "carbo_g": 83,
+      "grasa_g": 9,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Saltea tiras de pavo con brócoli y coliflor blanqueados y curry suave; apaga, mezcla yogurt con limón para salsa ligera y sirve con arroz."
+    },
+    {
+      "nombre": "Cazuela magra de posta, zapallo, papa, apio y acelga",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 575,
+      "proteina_g": 49,
+      "carbo_g": 66,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sella la posta con ajo y orégano, cubre con agua hirviendo y cocina 20 min con zanahoria y apio; agrega papa y zapallo 15 min y acelga al final."
+    },
+    {
+      "nombre": "Estofado estilo borgoña ligero de posta, zanahoria, cebolla y papas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 601,
+      "proteina_g": 49,
+      "carbo_g": 67,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 190,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 240,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cubos de posta con cebolla y zanahoria en rodajas; añade salsa de tomate, tomillo, agua caliente y papas y guisa tapado 35 minutos."
+    },
+    {
+      "nombre": "Posta guisada con brócoli, coliflor y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 641,
+      "proteina_g": 54,
+      "carbo_g": 67,
+      "grasa_g": 19,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de posta con cebolla y ajo; agrega brócoli y coliflor precocidos con un chorrito de agua y limón 4 min y sirve sobre quinoa."
+    },
+    {
+      "nombre": "Sopa borscht casera de betarraga, repollo y posta con yogurt",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 632,
+      "proteina_g": 53,
+      "carbo_g": 77,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Cuece cubos de posta con cebolla, zanahoria, papa, repollo y betarraga rallada 25 min con un chorrito de limón. Sirve caliente con yogurt encima."
+    },
+    {
+      "nombre": "Carne molida al estilo shepherd's pie con puré de coliflor y papa",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 554,
+      "proteina_g": 39,
+      "carbo_g": 65,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "carne molida",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 50,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cocina carne molida con cebolla, zanahoria en cubitos y tomillo. Cubre con puré mezclado de papa, coliflor y leche y calienta tapado 5 min."
+    },
+    {
+      "nombre": "Posta salteada con acelga, espinaca y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 628,
+      "proteina_g": 51,
+      "carbo_g": 70,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de posta con ajo y cebolla, incorpora acelga y espinaca picadas 3 min y sirve sobre arroz integral caliente."
+    },
+    {
+      "nombre": "Albóndigas de vacuno y avena en caldo de apio, zanahoria y papa",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 582,
+      "proteina_g": 40,
+      "carbo_g": 70,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "carne molida",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 25,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Forma albóndigas con carne molida, avena y condimentos; cuécelas directamente en caldo hirviendo con papa, zanahoria y apio 18 min y suma espinaca."
+    },
+    {
+      "nombre": "Posta a la cacerola con salsa de tomate, repollo y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 650,
+      "proteina_g": 51,
+      "carbo_g": 69,
+      "grasa_g": 19,
+      "ingredientes": [
+        {
+          "ingrediente": "posta",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cubos de posta con cebolla, añade repollo en tiras, salsa de tomate y agua; guisa 25 min y sirve sobre quinoa cocida."
+    },
+    {
+      "nombre": "Estofado de pulpa de cerdo a la naranja con zanahoria y papas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 638,
+      "proteina_g": 46,
+      "carbo_g": 79,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 230,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cubos de pulpa de cerdo con cebolla, añade zanahoria, papas, el jugo de la naranja y agua; cocina tapado 25 min hasta reducir."
+    },
+    {
+      "nombre": "Pulpa de cerdo guisada con repollo, apio y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 629,
+      "proteina_g": 45,
+      "carbo_g": 73,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora tiras de cerdo con ajo, cebolla y apio; incorpora repollo picado y media taza de agua, cocina tapado 15 min y sirve con arroz integral."
+    },
+    {
+      "nombre": "Salteado invernal de pulpa de cerdo, brócoli, manzana y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 662,
+      "proteina_g": 50,
+      "carbo_g": 72,
+      "grasa_g": 20,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "manzana",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Saltea tiras de pulpa de cerdo con brócoli precocido y gajos de manzana con pimienta y orégano 5 min. Sirve sobre quinoa caliente."
+    },
+    {
+      "nombre": "Sopa guiso de pulpa de cerdo, zapallo, acelga y papas",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 580,
+      "proteina_g": 48,
+      "carbo_g": 64,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cubitos de cerdo con cebolla, añade caldo, papa y zapallo 18 min y agrega acelga picada los últimos 4 minutos."
+    },
+    {
+      "nombre": "Pulpa de cerdo al curry suave con coliflor, zanahoria y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 668,
+      "proteina_g": 47,
+      "carbo_g": 78,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cerdo con curry, suma coliflor y zanahoria con agua 14 min; apaga, mezcla medio yogurt para suavizar y sirve con arroz."
+    },
+    {
+      "nombre": "Filete de pulpa de cerdo con ensalada tibia de betarraga, mandarina y papa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 597,
+      "proteina_g": 47,
+      "carbo_g": 67,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "mandarina",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sella los filetes de cerdo al sartén. Sirve con papas cocidas y ensalada tibia de espinaca, betarraga en cubos y gajos de mandarina."
+    },
+    {
+      "nombre": "Sopa espesa de lentejas, zanahoria, apio y pechuga de pavo",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 594,
+      "proteina_g": 56,
+      "carbo_g": 76,
+      "grasa_g": 9,
+      "ingredientes": [
+        {
+          "ingrediente": "lentejas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla, zanahoria, apio y cubitos de pavo; agrega lentejas remojadas y caldo, cocina 25 min y sirve bien caliente."
+    },
+    {
+      "nombre": "Estofado invernal de garbanzos, brócoli, salsa de tomate y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 708,
+      "proteina_g": 32,
+      "carbo_g": 117,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla con ajo y pimentón, añade garbanzos cocidos y salsa de tomate 10 min; agrega brócoli 4 min y sirve sobre quinoa."
+    },
+    {
+      "nombre": "Porotos de invierno con zapallo, acelga, arroz integral y huevo duro",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 696,
+      "proteina_g": 36,
+      "carbo_g": 114,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "porotos",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece porotos con zapallo, arroz integral y sofrito de cebolla; añade acelga picada los últimos 5 min y sirve con 1 huevo duro encima."
+    },
+    {
+      "nombre": "Curry cremoso de garbanzos, coliflor, yogurt y arroz integral",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 704,
+      "proteina_g": 29,
+      "carbo_g": 115,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla con curry, cocina coliflor y garbanzos cocidos con media taza de agua 12 min; apaga, integra el yogurt y sirve con arroz integral."
+    },
+    {
+      "nombre": "Guiso caliente de lentejas, repollo, papa y 2 huevos duros",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 716,
+      "proteina_g": 42,
+      "carbo_g": 101,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "lentejas",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece lentejas con zanahoria, papa en cubos y cebolla 20 min; incorpora repollo en tiras los últimos 6 min y sirve con 2 huevos duros."
+    },
+    {
+      "nombre": "Sopa crema de porotos y zapallo con pechuga de pollo en cubos",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 577,
+      "proteina_g": 54,
+      "carbo_g": 72,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "porotos",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Licúa porotos cocidos con zapallo, apio y cebolla cocidos hasta lograr sopa aterciopelada. Sirve bien caliente con cubos de pechuga dorada."
+    },
+    {
+      "nombre": "Garbanzos estofados con espinaca, zanahoria y posta en cubitos",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 628,
+      "proteina_g": 50,
+      "carbo_g": 72,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "posta",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cubitos de posta con cebolla y zanahoria; suma garbanzos cocidos y caldo 18 min y mezcla la espinaca al apagar."
+    },
+    {
+      "nombre": "Lentejas especiadas con brócoli, quesillo y quinoa",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 699,
+      "proteina_g": 46,
+      "carbo_g": 103,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "lentejas",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece lentejas con comino y ajo y mezcla tibias con quinoa cocida, arbolitos de brócoli al vapor y cubos de quesillo."
+    },
+    {
+      "nombre": "Porotos con avena tradicional, zapallo, acelga y salsa de tomate",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 680,
+      "proteina_g": 34,
+      "carbo_g": 121,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "porotos",
+          "cantidad": 95,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 180,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Sofríe cebolla con salsa de tomate, agrega porotos cocidos, zapallo y caldo 12 min; suma avena tradicional y acelga los últimos 5 min para espesar."
+    },
+    {
+      "nombre": "Guiso de garbanzos, apio, betarraga y pulpa de cerdo",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 642,
+      "proteina_g": 47,
+      "carbo_g": 75,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "garbanzos",
+          "cantidad": 85,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pulpa de cerdo",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "betarraga",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Dora cubitos de pulpa de cerdo con cebolla y apio; añade garbanzos cocidos y betarraga cocida en cubos con caldo por 15 minutos."
+    },
+    {
+      "nombre": "Sopa cremosa de brócoli y coliflor con quesillo, 2 huevos y pan",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 692,
+      "proteina_g": 47,
+      "carbo_g": 83,
+      "grasa_g": 21,
+      "ingredientes": [
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 100,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Cuece brócoli y coliflor y licúa con leche caliente y pimienta. Sirve con cubos de quesillo, 2 huevos duros picados y pan tostado."
+    },
+    {
+      "nombre": "Guiso caldoso de quinoa, zapallo, acelga, quesillo y 2 huevos",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 623,
+      "proteina_g": 43,
+      "carbo_g": 71,
+      "grasa_g": 20,
+      "ingredientes": [
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 150,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Cuece quinoa con cebolla y zapallo en cubos hasta espesar tipo risotto caldoso; suma acelga, cubos de quesillo y 2 huevos cuajados encima."
+    },
+    {
+      "nombre": "Tortilla invernal de 3 huevos, coliflor, espinaca y papa con ensalada de apio",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 536,
+      "proteina_g": 34,
+      "carbo_g": 51,
+      "grasa_g": 23,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 3,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece papas en cubos chicos y coliflor; saltea con espinaca, mezcla con 3 huevos batidos y cuaja por ambos lados. Acompaña con apio al limón."
+    },
+    {
+      "nombre": "Arroz integral caldoso con 3 huevos pochados, acelga y salsa de tomate",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 683,
+      "proteina_g": 34,
+      "carbo_g": 81,
+      "grasa_g": 25,
+      "ingredientes": [
+        {
+          "ingrediente": "arroz integral",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 3,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "salsa de tomate",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Calienta arroz integral cocido con sofrito de cebolla, salsa de tomate, acelga picada y caldo; casca 3 huevos encima y tapa 4 minutos."
+    },
+    {
+      "nombre": "Porridge salado de avena tradicional con 2 huevos, brócoli y quesillo",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 676,
+      "proteina_g": 44,
+      "carbo_g": 70,
+      "grasa_g": 26,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "aceite",
+          "cantidad": 5,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Cuece la avena en caldo salado con ajo y zanahoria rallada 5 min; corona con brócoli al vapor, cubos de quesillo y 2 huevos cocidos."
+    },
+    {
+      "nombre": "Tallarines calientes en crema de zapallo, quesillo, espinaca y 2 huevos",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 676,
+      "proteina_g": 45,
+      "carbo_g": 83,
+      "grasa_g": 19,
+      "ingredientes": [
+        {
+          "ingrediente": "tallarines",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 200,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 70,
+          "unidad": "ml"
+        }
+      ],
+      "pasos": "Licúa zapallo cocido con leche caliente y especias para salsa suave. Mezcla con tallarines al dente, espinaca, quesillo y 2 huevos duros."
+    }
+  ]
+}

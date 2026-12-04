@@ -1,0 +1,504 @@
+{
+  "temporada": "invierno",
+  "tipo_comida": "merienda",
+  "recetas": [
+    {
+      "nombre": "Avena caliente con leche, mandarina, canela y quesillo",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 444,
+      "proteina_g": 22,
+      "carbo_g": 65,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 180,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "mandarina",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 70,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Cuece la avena con leche y canela 4 min hasta quedar cremosa. Sirve caliente con cubos de quesillo fresco y gajos de mandarina aparte."
+    },
+    {
+      "nombre": "Porridge caliente de avena, leche, plátano, kiwi, yogurt y quesillo",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 438,
+      "proteina_g": 21,
+      "carbo_g": 63,
+      "grasa_g": 13,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 30,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 130,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 55,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "platano",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "kiwi",
+          "cantidad": 100,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Cocina la avena en leche tibia con medio plátano molido para endulzar natural 4 min; corona con yogurt natural, cubos de quesillo y rodajas de kiwi."
+    },
+    {
+      "nombre": "Panqueque caliente de avena, 2 huevos y naranja con yogurt",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 446,
+      "proteina_g": 25,
+      "carbo_g": 48,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 30,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla 2 huevos, avena, ralladura y un chorro de jugo de naranja; cuaja en sartén antiadherente 3 min por lado y sirve con yogurt y gajos de naranja."
+    },
+    {
+      "nombre": "Manzana tibia salteada con canela, yogurt, quesillo y avena",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 405,
+      "proteina_g": 24,
+      "carbo_g": 57,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "manzana",
+          "cantidad": 170,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 35,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Saltea manzana en cubos con 2 cucharadas de agua y canela 4 min hasta ablandar. Sirve tibia sobre yogurt, quesillo en cubos y avena."
+    },
+    {
+      "nombre": "Quinoa tibia con leche, manzana, canela y 2 huevos duros aparte",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 438,
+      "proteina_g": 25,
+      "carbo_g": 44,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 140,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "manzana",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Calienta quinoa cocida (sin sal) en leche con manzana rallada y canela 3 min hasta entibiar. Acompaña aparte con 2 huevos duros."
+    },
+    {
+      "nombre": "Bowl invernal de yogurt, quesillo, mandarina, kiwi y avena tostada",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 425,
+      "proteina_g": 25,
+      "carbo_g": 60,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "mandarina",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "kiwi",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 35,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Tuesta la avena 2 min en sartén seca. Mezcla yogurt con quesillo en cubos, gajos de mandarina, kiwi picado y corona con la avena tibia."
+    },
+    {
+      "nombre": "Avena cocida con leche, naranja y 2 huevos revueltos aparte",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 449,
+      "proteina_g": 25,
+      "carbo_g": 49,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 30,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 130,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Cuece la avena en leche con canela 3 min y sirve junto a 2 huevos revueltos en sartén antiadherente y 1 naranja fresca aparte."
+    },
+    {
+      "nombre": "Sopa caliente de coliflor y leche con quesillo y 2 huevos duros",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 420,
+      "proteina_g": 37,
+      "carbo_g": 26,
+      "grasa_g": 19,
+      "ingredientes": [
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 220,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 100,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "zanahoria",
+          "cantidad": 60,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Licúa coliflor y zanahoria cocidas con leche caliente y pimienta. Sirve en tazón hondo con cubos de quesillo y 2 huevos duros picados."
+    },
+    {
+      "nombre": "Tostada caliente de marraqueta con pechuga de pollo, palta y espinaca",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 436,
+      "proteina_g": 28,
+      "carbo_g": 63,
+      "grasa_g": 9,
+      "ingredientes": [
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 75,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Tuesta el pan, unta palta molida con limón y cubre con pechuga de pollo tibia desmenuzada y espinaca salteada 1 minuto."
+    },
+    {
+      "nombre": "Omelette tibio de 2 huevos con brócoli, quesillo y mandarina aparte",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 380,
+      "proteina_g": 33,
+      "carbo_g": 29,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "mandarina",
+          "cantidad": 1,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Saltea brócoli picado fino precocido con cebolla 2 min, cubre con 2 huevos batidos y quesillo; dobla al cuajar y acompaña con 1 mandarina."
+    },
+    {
+      "nombre": "Tazón caliente de crema de brócoli y apio con pechuga de pavo y pan tostado",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 444,
+      "proteina_g": 31,
+      "carbo_g": 71,
+      "grasa_g": 5,
+      "ingredientes": [
+        {
+          "ingrediente": "brocoli",
+          "cantidad": 160,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "apio",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 60,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 65,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Licúa brócoli y apio cocidos con leche caliente y pimienta. Sirve con tiras de pechuga de pavo a la plancha y crutones de pan tostado."
+    },
+    {
+      "nombre": "Porridge salado ligero de avena con 2 huevos, acelga y quesillo",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 420,
+      "proteina_g": 33,
+      "carbo_g": 35,
+      "grasa_g": 17,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "acelga",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "cebolla",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Cuece la avena en caldo salado con cebolla y acelga picada 5 min; corona con cubos de quesillo y 2 huevos cocidos o pochados."
+    },
+    {
+      "nombre": "Pan tostado con pasta tibia de lentejas, repollo salteado y huevo duro",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 450,
+      "proteina_g": 22,
+      "carbo_g": 75,
+      "grasa_g": 8,
+      "ingredientes": [
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "lentejas",
+          "cantidad": 20,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "repollo",
+          "cantidad": 80,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Muele lentejas cocidas tibias con comino, ajo y limón para untar sobre pan tostado; acompaña con huevo duro laminado y repollo salteado."
+    },
+    {
+      "nombre": "Revuelto caliente de 2 huevos con coliflor, zapallo, quesillo y naranja aparte",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 400,
+      "proteina_g": 32,
+      "carbo_g": 38,
+      "grasa_g": 15,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "coliflor",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "zapallo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 1,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Saltea coliflor y zapallo cocidos en cubitos 2 min, agrega 2 huevos y quesillo en cubos hasta cuajar. Acompaña con 1 naranja fresca."
+    }
+  ]
+}

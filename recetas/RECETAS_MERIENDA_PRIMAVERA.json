@@ -1,0 +1,534 @@
+{
+  "temporada": "primavera",
+  "tipo_comida": "merienda",
+  "recetas": [
+    {
+      "nombre": "Bowl primaveral de yogurt, quesillo, frutillas, kiwi y avena",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 406,
+      "proteina_g": 25,
+      "carbo_g": 56,
+      "grasa_g": 11,
+      "ingredientes": [
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "kiwi",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 30,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Mezcla yogurt natural con quesillo en cubos, frutillas frescas laminadas, kiwi picado y avena tradicional crujiente encima."
+    },
+    {
+      "nombre": "Avena fría con leche, yogurt, frutillas y quesillo fresco",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 423,
+      "proteina_g": 23,
+      "carbo_g": 53,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 40,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 150,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 140,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 60,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Hidrata la avena con leche y yogurt en un frasco en el refrigerador; sirve frío con frutillas cortadas y quesillo desmenuzado."
+    },
+    {
+      "nombre": "Batido verde primaveral de leche, yogurt, espinaca, kiwi, plátano y avena",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 456,
+      "proteina_g": 19,
+      "carbo_g": 68,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "leche",
+          "cantidad": 220,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "kiwi",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "platano",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 30,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Licúa leche fría, yogurt, espinaca lavada, kiwi pelado, medio plátano y avena por 45 segundos hasta lograr un batido homogéneo."
+    },
+    {
+      "nombre": "Panqueque primaveral de avena, plátano y 2 huevos con frutillas",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 406,
+      "proteina_g": 21,
+      "carbo_g": 50,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "platano",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 150,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Muele medio plátano con 2 huevos y avena; cocina en sartén antiadherente 3 min por lado y sirve cubierto con frutillas frescas picadas."
+    },
+    {
+      "nombre": "Copa cítrica de yogurt, quesillo, naranja, kiwi y avena tostada",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 418,
+      "proteina_g": 25,
+      "carbo_g": 61,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "kiwi",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 25,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Tuesta la avena 2 min en sartén seca. Arma capas con yogurt, quesillo en cubos, gajos de naranja, kiwi picado y avena crujiente."
+    },
+    {
+      "nombre": "Avena con leche, manzana, frutillas y 2 huevos duros aparte",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 442,
+      "proteina_g": 24,
+      "carbo_g": 48,
+      "grasa_g": 18,
+      "ingredientes": [
+        {
+          "ingrediente": "avena tradicional",
+          "cantidad": 30,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "leche",
+          "cantidad": 120,
+          "unidad": "ml"
+        },
+        {
+          "ingrediente": "manzana",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Hidrata la avena en leche fría o tibia con cubitos de manzana y frutillas; acompaña aparte con 2 huevos duros."
+    },
+    {
+      "nombre": "Bowl frío de quinoa cocida, yogurt, quesillo, frutillas y naranja",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 374,
+      "proteina_g": 23,
+      "carbo_g": 51,
+      "grasa_g": 10,
+      "ingredientes": [
+        {
+          "ingrediente": "quinoa",
+          "cantidad": 35,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "naranja",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla quinoa cocida fría (sin sal) con yogurt natural, cubos de quesillo, frutillas picadas, gajos de naranja y un toque de canela."
+    },
+    {
+      "nombre": "Tostada de marraqueta con palta, habas molidas y huevo duro",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 460,
+      "proteina_g": 22,
+      "carbo_g": 71,
+      "grasa_g": 12,
+      "ingredientes": [
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "habas",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 30,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Muele habas cocidas peladas junto con palta y jugo de limón; unta sobre marraqueta tostada y cubre con huevo duro laminado."
+    },
+    {
+      "nombre": "Bowl verde primaveral de habas, arvejas, quesillo y 2 huevos duros",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 444,
+      "proteina_g": 41,
+      "carbo_g": 39,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "habas",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Mezcla habas cocidas peladas y arvejas tibias o frías con cubos de quesillo y 2 huevos duros en cuartos; aliña con limón y pimienta."
+    },
+    {
+      "nombre": "Alcachofa cocida con salsa de yogurt al limón, pollo y papas cocidas",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 431,
+      "proteina_g": 40,
+      "carbo_g": 57,
+      "grasa_g": 8,
+      "ingredientes": [
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "papa",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Sirve una alcachofa cocida para untar en salsa de yogurt con limón y ajo, acompañada de pechuga de pollo a la plancha y papas cocidas."
+    },
+    {
+      "nombre": "Ensalada fresca de pechuga de pavo, frutillas, palta, espinaca y yogurt",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 364,
+      "proteina_g": 38,
+      "carbo_g": 27,
+      "grasa_g": 14,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "frutilla",
+          "cantidad": 130,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 100,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "palta",
+          "cantidad": 45,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Combina espinaca fresca, frutillas laminadas, cubos de palta y pechuga de pavo en tiras. Aliña con yogurt batido con limón y pimienta."
+    },
+    {
+      "nombre": "Tostada de pan con quesillo, arvejas molidas al limón y pechuga de pavo",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 442,
+      "proteina_g": 34,
+      "carbo_g": 66,
+      "grasa_g": 5,
+      "ingredientes": [
+        {
+          "ingrediente": "pan",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 50,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "pechuga de pavo",
+          "cantidad": 60,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.25,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Muele arvejas cocidas con jugo de limón y pimienta; unta sobre el pan tostado y cubre con láminas de quesillo y pechuga de pavo."
+    },
+    {
+      "nombre": "Revuelto primaveral de 2 huevos con arvejas, espinaca, quesillo y kiwi aparte",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 398,
+      "proteina_g": 34,
+      "carbo_g": 32,
+      "grasa_g": 16,
+      "ingredientes": [
+        {
+          "ingrediente": "huevo",
+          "cantidad": 2,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "arvejas",
+          "cantidad": 70,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "espinaca",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "quesillo",
+          "cantidad": 90,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "kiwi",
+          "cantidad": 100,
+          "unidad": "g"
+        }
+      ],
+      "pasos": "Saltea espinaca y arvejas cocidas 2 min en sartén antiadherente, agrega 2 huevos y quesillo en cubos hasta cuajar. Acompaña con 1 kiwi."
+    },
+    {
+      "nombre": "Rollitos de lechuga con pechuga de pollo, alcachofa, tomate y yogurt",
+      "tipo_comida": "merienda",
+      "energia": "baja",
+      "kcal": 397,
+      "proteina_g": 44,
+      "carbo_g": 46,
+      "grasa_g": 8,
+      "ingredientes": [
+        {
+          "ingrediente": "pechuga de pollo",
+          "cantidad": 120,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "alcachofa",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "lechuga",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "tomate",
+          "cantidad": 110,
+          "unidad": "g"
+        },
+        {
+          "ingrediente": "yogurt",
+          "cantidad": 1,
+          "unidad": "unidad"
+        },
+        {
+          "ingrediente": "limon",
+          "cantidad": 0.5,
+          "unidad": "unidad"
+        }
+      ],
+      "pasos": "Pica el corazón de alcachofa cocida, pechuga de pollo y tomate; mezcla con yogurt y limón y sirve sobre hojas grandes de lechuga."
+    }
+  ]
+}
