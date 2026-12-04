@@ -1,5 +1,23 @@
 # Organizador Local
 
+<p align="center">
+  <a href="https://github.com/MaHt-275/Organizador-Local/releases/latest/download/OrganizadorLocal_Setup_Windows.exe">
+    <img src="https://img.shields.io/badge/Descargar%20para-Windows%20(.exe)-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Instalar en Windows" height="45">
+  </a>
+  <a href="https://github.com/MaHt-275/Organizador-Local/releases/latest/download/app-release.apk">
+    <img src="https://img.shields.io/badge/Descargar%20App-Android%20(.apk)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Instalar en Android" height="45">
+  </a>
+  <a href="#2-instalación-en-linux-ubuntu--debian">
+    <img src="https://img.shields.io/badge/Instalar%20en-Linux%20(.sh)-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Instalar en Linux" height="45">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/MaHt-275/Organizador-Local/releases/latest">Ver última versión y todos los archivos en Releases</a>
+</p>
+
+---
+
 Aplicación de escritorio (Windows y Linux) + aplicación móvil Android **offline-first** para gestionar economía doméstica, cuentas con reglas personalizadas, despensa, planificación semanal de dieta y lista de compras con registro por boleta. Todo funciona **100% local en tus dispositivos**, sin cuentas en la nube ni servidores externos.
 
 > **Nota de autoría (100% Vibecoded):**  
@@ -27,14 +45,13 @@ Aplicación de escritorio (Windows y Linux) + aplicación móvil Android **offli
 
 No necesitas instalar Python ni ninguna librería.
 
-1. Entra a la sección **Releases** (en el panel derecho de este repositorio en GitHub).
-2. Descarga el archivo **`OrganizadorLocal_Setup_Windows.exe`**.
-3. Haz doble clic en el instalador.
+1. Haz clic en el botón azul **[Descargar para Windows (.exe)](https://github.com/MaHt-275/Organizador-Local/releases/latest/download/OrganizadorLocal_Setup_Windows.exe)** arriba (o descárgalo desde la sección **Releases**).
+2. Haz doble clic en `OrganizadorLocal_Setup_Windows.exe`.
    * **Aviso de Windows SmartScreen:** como es software independiente sin certificado comercial de firma, Windows mostrará una pantalla azul que dice *"Windows protegió su PC"*. Haz clic en **Más información** y luego en **Ejecutar de todas formas**.
-4. Sigue el asistente de instalación:
+3. Sigue el asistente de instalación:
    * No requiere permisos de administrador.
    * Creará automáticamente el acceso directo en el **Menú Inicio** (y en el **Escritorio** si marcas la casilla correspondiente).
-5. **Dónde se guardan tus datos:** tu base de datos (`sistema.db`) y tus reglas de cuentas se crean automáticamente en `%APPDATA%\OrganizadorLocal`. No necesitas configurar nada.
+4. **Dónde se guardan tus datos:** tu base de datos (`sistema.db`) y tus reglas de cuentas se crean automáticamente en `%APPDATA%\OrganizadorLocal`. No necesitas configurar nada.
 
 ---
 
@@ -42,7 +59,7 @@ No necesitas instalar Python ni ninguna librería.
 
 Requiere tener `python3` y `python3-tk` instalados (`sudo apt install python3-tk` si no viene incluido).
 
-1. Clona el repositorio y ejecuta el instalador automático (reemplaza `Organizador-Local` si el repositorio tiene otro nombre):
+1. Abre una terminal, clona el repositorio y ejecuta el instalador automático:
    ```bash
    git clone https://github.com/MaHt-275/Organizador-Local.git
    cd Organizador-Local
@@ -56,13 +73,13 @@ Requiere tener `python3` y `python3-tk` instalados (`sudo apt install python3-tk
 
 ## 3. Instalación de la App Móvil (Android)
 
-1. Desde la sección **Releases** de GitHub, descarga **`app-release.apk`** en tu teléfono Android.
+1. Desde tu teléfono Android, toca el botón verde **[Descargar App Android (.apk)](https://github.com/MaHt-275/Organizador-Local/releases/latest/download/app-release.apk)** arriba (o descárgalo desde **Releases**).
 2. Toca el archivo descargado para instalarlo. Si Android te pide permiso, habilita **Instalar apps de orígenes desconocidos** para tu navegador o gestor de archivos.
 3. Al abrir la app por primera vez, acepta el permiso de **Cámara** si vas a emparejar escaneando el código QR del PC.
 
 ---
 
-## 4. Guía de primer uso
+## 4. Guía minuciosa de primer uso
 
 Al abrir el programa de escritorio por primera vez, la base de datos parte completamente vacía (no incluye datos personales de nadie). Sigue este orden para dejarlo listo:
 
