@@ -16,7 +16,9 @@ from __future__ import annotations
 import calendar
 import json
 import re
+import unicodedata
 from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import db
@@ -32,6 +34,8 @@ UMBRAL_HORMIGA_DEFAULT = 5000      # CLP: gastos de este monto o menos cuentan c
 MIN_REPETICIONES_HORMIGA = 3       # veces que debe repetirse un gasto pequeño para llamarlo "hormiga"
 UMBRAL_VARIACION_ALERTA = 30.0     # % de alza vs. mes anterior para avisar en una categoría
 MONTO_MIN_ALERTA = 5000            # no avisar variaciones de categorías con montos insignificantes
+DIAS_MIN_RITMO = 5                 # antes de este día del mes el ritmo diario es demasiado ruidoso para alertar "no alcanza"
+DIAS_MIN_COMPARACION = 7           # ídem para alertar alzas de categorías contra el mes anterior
 
 
 # =============================================================================
@@ -538,21 +542,67 @@ def evolucion_mensual(
     return salida
 
 
+def _abonos_pendientes_mes(hoy: date, cuenta_id: int | None = None, db_path: Path = db.DB_PATH) -> list[dict]:
+    """
+    Abonos recurrentes que AÚN no llegan este mes (fecha posterior a hoy y hasta fin de mes).
+    Replica las reglas de aplicar_abonos_pendientes (vigencia, creado_en, día 31 -> último día del mes)
+    pero sin crear nada: solo sirve para no dar por perdido dinero que ya está comprometido a llegar.
+    No conoce ingresos esperados que no sean abonos recurrentes (sueldo, mesada, etc.).
+    """
+    dias_mes = calendar.monthrange(hoy.year, hoy.month)[1]
+    per = periodo_de(hoy)
+    pendientes: list[dict] = []
+    for ab in listar_abonos(db_path):
+        if not ab["activo"]:
+            continue
+        if cuenta_id and int(ab["cuenta_id"]) != int(cuenta_id):
+            continue
+        fecha_abono = hoy.replace(day=min(int(ab["dia_mes"]), dias_mes))
+        desde = parsear_fecha(ab["fecha_desde"])
+        hasta = parsear_fecha(ab["fecha_hasta"]) if ab["fecha_hasta"] else None
+        creado = parsear_fecha(ab["creado_en"])
+        # Misma condición de vigencia que usa aplicar_abonos_pendientes, pero para fechas FUTURAS de este mes
+        if not (fecha_abono > hoy and fecha_abono >= desde and fecha_abono >= creado):
+            continue
+        if hasta and fecha_abono > hasta:
+            continue
+        with db.get_connection(db_path) as conn:
+            ya = conn.execute(
+                "SELECT 1 FROM abonos_aplicados WHERE abono_id = ? AND periodo = ?", (ab["id"], per)
+            ).fetchone()
+        if ya:
+            continue
+        pendientes.append({"cuenta_id": int(ab["cuenta_id"]), "monto": int(ab["monto"]), "fecha": fecha_abono.isoformat()})
+    return pendientes
+
+
 def ritmo_mes(hoy: date | None = None, cuenta_id: int | None = None, db_path: Path = db.DB_PATH) -> dict:
     """
     Ritmo de gasto del mes en curso vs. días restantes.
     Los pagos fijos (reservas mensuales) se tratan aparte: son compromisos conocidos, no "ritmo"
     (si no, pagar el arriendo el día 5 haría creer que gastas eso todos los días).
+
+    El resto del mes se SIMULA día a día al ritmo actual de cada categoría: el gasto sale primero de las cuentas
+    restringidas que lo permiten (p. ej. BAES para comida) y el resto del dinero libre; los abonos recurrentes
+    que aún llegan entran el día que llegan; los pagos fijos pendientes se descuentan del dinero libre desde ya.
+      * `dias_alcanza`: días que aguanta el dinero libre (None si no hay gasto variable). Si aguanta hasta fin de mes,
+        el valor es >= dias_restantes (más allá de esa fecha es conservador).
+      * `disponible_tras_fijos`: dinero libre tras fijos + abonos libres + lo que las cuentas restringidas alcanzan
+        a absorber; el saldo restringido que no se alcanzará a gastar NO cuenta (no paga arriendo ni transporte).
+    Limitaciones: no modela restricciones de canal (BAES solo en supermercado) ni ingresos esperados que no sean
+    abonos recurrentes; supone que los gastos de los días restantes repiten el ritmo medio del mes.
     """
     hoy = hoy or date.today()
     ini = hoy.replace(day=1)
     dias_mes = calendar.monthrange(hoy.year, hoy.month)[1]
     dias_restantes = dias_mes - hoy.day
-    fijos_cat = {c["categoria"] for c in db.obtener_estado_compromisos(hoy, db_path)}
-    fijos_pendiente = sum(c["pendiente_mes"] for c in db.obtener_estado_compromisos(hoy, db_path))
+    estado_fijos = db.obtener_estado_compromisos(hoy, db_path)       # una sola consulta (antes se hacía dos veces)
+    fijos_cat = {c["categoria"] for c in estado_fijos}
+    fijos_pendiente = sum(c["pendiente_mes"] for c in estado_fijos)
 
     gastos = movimientos(ini, hoy, cuenta_id, tipo="gasto", db_path=db_path)
     variable_por_dia = [0] * dias_mes
+    variable_por_cat: dict[str, int] = {}
     total_variable = 0
     total_fijo_pagado = 0
     for g in gastos:
@@ -562,6 +612,8 @@ def ritmo_mes(hoy: date | None = None, cuenta_id: int | None = None, db_path: Pa
             d = parsear_fecha(g["fecha"]).day
             variable_por_dia[d - 1] += g["monto"]
             total_variable += g["monto"]
+            k = db.normalizar_ingrediente(g["categoria"])           # misma normalización que usan las reglas de cuenta
+            variable_por_cat[k] = variable_por_cat.get(k, 0) + g["monto"]
 
     # Acumulado día a día, solo hasta hoy (los días futuros no se grafican)
     acumulado, corriente = [], 0
@@ -570,12 +622,79 @@ def ritmo_mes(hoy: date | None = None, cuenta_id: int | None = None, db_path: Pa
         acumulado.append(corriente)
 
     ritmo = total_variable / hoy.day                       # gasto variable medio por día transcurrido
+
+    # --- Bolsillos de dinero: cada cuenta con su saldo; los abonos futuros se suman el día que llegan
     with db.get_connection(db_path) as conn:
         if cuenta_id:
-            saldo = conn.execute("SELECT COALESCE(SUM(saldo),0) AS s FROM cuentas WHERE id = ?", (cuenta_id,)).fetchone()["s"]
+            filas = conn.execute("SELECT id, nombre, tipo, saldo FROM cuentas WHERE id = ?", (int(cuenta_id),)).fetchall()
         else:
-            saldo = conn.execute("SELECT COALESCE(SUM(saldo),0) AS s FROM cuentas").fetchone()["s"]
-    disponible = saldo - (0 if cuenta_id else fijos_pendiente)   # lo que queda tras pagar los fijos pendientes
+            filas = conn.execute("SELECT id, nombre, tipo, saldo FROM cuentas ORDER BY id").fetchall()
+    cuentas = [dict(r) for r in filas]
+    pendientes = _abonos_pendientes_mes(hoy, cuenta_id, db_path)
+    ingresos_pendientes = sum(p["monto"] for p in pendientes)
+
+    saldo_actual = sum(c["saldo"] for c in cuentas)
+    libre = 0.0                        # dinero que puede pagar cualquier cosa (incluye fijos)
+    bolsillos: dict[int, dict] = {}    # TODAS las cuentas restringidas: {saldo, permitidas}. Una con saldo 0 también
+    saldo_restringido = 0              # cuenta: es justo la que espera su abono (p. ej. BAES vacía hasta el día 20)
+    for c in cuentas:
+        permitidas = [] if cuenta_id else (db.obtener_condicion_cuenta(c["nombre"], c["tipo"]).get("categorias_permitidas") or [])
+        if not permitidas:             # sin restricción de categoría (o vista de una sola cuenta)
+            libre += c["saldo"]
+        else:
+            # Un saldo negativo se queda dentro de su cuenta (solo gasta mientras tenga saldo > 0; un abono primero lo cubre)
+            bolsillos[c["id"]] = {"saldo": float(c["saldo"]), "permitidas": list(permitidas)}
+            saldo_restringido += max(0, c["saldo"])
+    fijos_pend = 0 if cuenta_id else fijos_pendiente
+    saldo_libre = libre                # antes de descontar fijos (informativo)
+    libre -= fijos_pend                # los pagos fijos solo pueden salir de cuentas libres; se descuentan desde ya
+    libre_inicial = libre
+
+    # --- Simulación día a día del resto del mes al ritmo actual por categoría.
+    # Cada día el gasto de una categoría sale primero de las cuentas restringidas que la permiten (mientras tengan
+    # saldo) y el resto de dinero libre. Los abonos entran el día que llegan, no antes: si el abono BAES llega el
+    # día 20, la comida de los días anteriores igual se paga con dinero libre.
+    ritmo_cat = {cat: v / hoy.day for cat, v in variable_por_cat.items()}
+    llegadas: dict[int, list[dict]] = {}
+    for p in pendientes:
+        llegadas.setdefault(parsear_fecha(p["fecha"]).day, []).append(p)
+    cuenta_restringida = set(bolsillos)
+    abonos_a_libre = 0.0
+    restringido_absorbido = 0.0
+    dias_cubiertos = None              # None = el dinero libre no se agota en lo que queda del mes
+    for dia in range(hoy.day + 1, dias_mes + 1):
+        for p in llegadas.get(dia, []):
+            if p["cuenta_id"] in cuenta_restringida:
+                bolsillos[p["cuenta_id"]]["saldo"] += p["monto"]
+            else:
+                libre += p["monto"]
+                abonos_a_libre += p["monto"]
+        gasto_libre_dia = 0.0
+        for cat in sorted(ritmo_cat):
+            falta = ritmo_cat[cat]
+            for cid in sorted(bolsillos):
+                b = bolsillos[cid]
+                if falta > 0 and b["saldo"] > 0 and cat in b["permitidas"]:
+                    tomar = min(b["saldo"], falta)
+                    b["saldo"] -= tomar
+                    falta -= tomar
+                    restringido_absorbido += tomar
+            gasto_libre_dia += falta
+        if dias_cubiertos is None and libre < gasto_libre_dia - 1e-9:
+            # Primer día en que el dinero libre no alcanza: días completos + la fracción del día que sí cubre
+            frac = max(0.0, libre) / gasto_libre_dia if gasto_libre_dia > 0 else 0.0
+            dias_cubiertos = (dia - hoy.day - 1) + frac
+        libre -= gasto_libre_dia
+    if ritmo <= 0:
+        dias_alcanza = None
+    elif dias_cubiertos is not None:
+        dias_alcanza = dias_cubiertos
+    else:
+        # Aguanta hasta fin de mes. Más allá de esa fecha el valor es conservador (no cuenta saldo restringido sobrante).
+        dias_alcanza = dias_restantes + max(0.0, libre) / ritmo
+    # Dinero que realmente puede financiar gasto variable de aquí a fin de mes: libre (tras fijos) + abonos libres que
+    # llegan + lo que las cuentas restringidas alcanzan a absorber. Es lo que usa el límite del gráfico del Dashboard.
+    disponible = libre_inicial + abonos_a_libre + restringido_absorbido
     return {
         "dias_mes": dias_mes,
         "dia_actual": hoy.day,
@@ -583,14 +702,19 @@ def ritmo_mes(hoy: date | None = None, cuenta_id: int | None = None, db_path: Pa
         "acumulado": acumulado,
         "gasto_variable": total_variable,
         "fijos_pagados": total_fijo_pagado,
-        "fijos_pendientes": 0 if cuenta_id else fijos_pendiente,
+        "fijos_pendientes": fijos_pend,
+        "fijos_categorias": sorted(fijos_cat),
         "ritmo_diario": ritmo,
+        "ritmo_fiable": hoy.day >= DIAS_MIN_RITMO,     # con pocos días transcurridos el promedio diario es puro ruido
         "proyeccion_variable_mes": ritmo * dias_mes,
-        "saldo_total": int(saldo),
-        "disponible_tras_fijos": int(disponible),
+        "saldo_total": int(saldo_actual),
+        "saldo_libre": int(saldo_libre),
+        "saldo_restringido": int(saldo_restringido),
+        "restringido_utilizable": int(round(restringido_absorbido)),
+        "ingresos_pendientes_mes": int(ingresos_pendientes),
+        "disponible_tras_fijos": int(round(disponible)),
         "necesario_resto_mes": ritmo * dias_restantes,
-        # Días que alcanza el dinero al ritmo actual (None si aún no hay gasto variable; 0 si ya no hay saldo)
-        "dias_alcanza": (max(0, disponible) / ritmo) if ritmo > 0 else None,
+        "dias_alcanza": dias_alcanza,
     }
 
 
@@ -682,13 +806,20 @@ def auditar(hoy: date | None = None, db_path: Path = db.DB_PATH) -> dict:
     ini_ant = _sumar_meses(ini, -1)
     fin_ant = _fin_de_mes(ini_ant)
 
+    # Comparación justa: este mes llega hasta HOY, así que el mes anterior se corta en el mismo día
+    # (si el mes anterior fue más corto, se usa completo). Comparar contra el mes anterior entero
+    # daba -80 % a principios de mes con exactamente el mismo ritmo de gasto.
+    corte_ant = ini_ant.replace(day=min(hoy.day, fin_ant.day))
+
     gastos_act = _suma("gasto", ini, hoy, None, db_path)
     ingresos_act = _suma("ingreso", ini, hoy, None, db_path)
-    gastos_ant = _suma("gasto", ini_ant, fin_ant, None, db_path)
+    gastos_ant = _suma("gasto", ini_ant, corte_ant, None, db_path)                 # mismo tramo del mes
+    gastos_ant_completo = _suma("gasto", ini_ant, fin_ant, None, db_path)
     ingresos_ant = _suma("ingreso", ini_ant, fin_ant, None, db_path)
 
+    ritmo = ritmo_mes(hoy, None, db_path)
     cat_act = gasto_por_categoria(ini, hoy, None, db_path)
-    cat_ant = {c["categoria"]: c["monto"] for c in gasto_por_categoria(ini_ant, fin_ant, None, db_path)}
+    cat_ant = {c["categoria"]: c["monto"] for c in gasto_por_categoria(ini_ant, corte_ant, None, db_path)}
     for c in cat_act:
         ant = cat_ant.get(c["categoria"], 0)
         c["anterior"] = ant
@@ -705,14 +836,22 @@ def auditar(hoy: date | None = None, db_path: Path = db.DB_PATH) -> dict:
 
     hormiga = detectar_hormiga(ini, hoy, db_path=db_path)
     comida = comida_pagada_con_cuentas_libres(ini, hoy, db_path)
-    ritmo = ritmo_mes(hoy, None, db_path)
+
+    # La variación TOTAL excluye los pagos fijos: el arriendo pagado el día 8 este mes y el 28 el mes pasado
+    # produciría +700 % a igual número de días sin que haya cambiado nada en tu forma de gastar.
+    fijos = set(ritmo["fijos_categorias"])
+    no_fijo_act = sum(c["monto"] for c in cat_act if c["categoria"] not in fijos)
+    no_fijo_ant = sum(m for k, m in cat_ant.items() if k not in fijos)
 
     aud = {
         "hoy": hoy.isoformat(), "periodo": periodo_de(ini), "periodo_anterior": periodo_de(ini_ant),
         "sin_datos": gastos_act == 0 and ingresos_act == 0,
         "ingresos": ingresos_act, "gastos": gastos_act, "balance": ingresos_act - gastos_act,
         "ingresos_anterior": ingresos_ant, "gastos_anterior": gastos_ant,
-        "var_gastos_pct": ((gastos_act - gastos_ant) * 100.0 / gastos_ant) if gastos_ant > 0 else None,
+        "gastos_anterior_completo": gastos_ant_completo, "corte_anterior": corte_ant.isoformat(),
+        "dia_corte": corte_ant.day,
+        "gastos_no_fijos": no_fijo_act, "gastos_no_fijos_anterior": no_fijo_ant,
+        "var_gastos_pct": ((no_fijo_act - no_fijo_ant) * 100.0 / no_fijo_ant) if no_fijo_ant > 0 else None,
         "categorias": cat_act, "concentracion_cuentas": conc,
         "hormiga": hormiga, "comida_cuentas_libres": comida, "ritmo": ritmo,
     }
@@ -726,14 +865,29 @@ def _alertas(a: dict) -> list[str]:
     r = a["ritmo"]
     if a["sin_datos"]:
         return ["No hay movimientos registrados este mes: la auditoría no tiene datos."]
-    if r["dias_alcanza"] is not None and r["dias_alcanza"] < r["dias_restantes"]:
+    # Con pocos días transcurridos el promedio diario es ruido: no se alerta "no alcanza" todavía
+    if r["ritmo_fiable"] and r["dias_alcanza"] is not None and r["dias_alcanza"] < r["dias_restantes"]:
+        incluye = (f" (considera {fmt_clp(r['ingresos_pendientes_mes'])} de abonos que llegan este mes)"
+                   if r["ingresos_pendientes_mes"] > 0 else "")
+        faltante = r["necesario_resto_mes"] - max(0, r["disponible_tras_fijos"])
+        if faltante > 0:
+            detalle_falta = f" (falta {fmt_clp(faltante)})"
+        else:
+            detalle_falta = " (te quedarás sin saldo libre antes de que llegue el próximo abono)"
         out.append(
-            f"Al ritmo actual el dinero disponible alcanza para {r['dias_alcanza']:.0f} días y quedan "
-            f"{r['dias_restantes']} días del mes (falta {fmt_clp(r['necesario_resto_mes'] - max(0, r['disponible_tras_fijos']))})."
+            f"Al ritmo actual el dinero disponible{incluye} alcanza para {r['dias_alcanza']:.0f} días y quedan "
+            f"{r['dias_restantes']} días del mes{detalle_falta}."
         )
-    for c in a["categorias"]:
-        if c["var_pct"] is not None and c["var_pct"] >= UMBRAL_VARIACION_ALERTA and c["monto"] >= MONTO_MIN_ALERTA:
-            out.append(f"'{c['categoria']}' subió {c['var_pct']:.0f}% vs. el mes anterior ({fmt_clp(c['anterior'])} → {fmt_clp(c['monto'])}).")
+    # Alzas por categoría: solo con suficientes días y sin los pagos fijos (caen un día distinto cada mes)
+    if r["dia_actual"] >= DIAS_MIN_COMPARACION:
+        for c in a["categorias"]:
+            if c["categoria"] in r["fijos_categorias"]:
+                continue
+            if c["var_pct"] is not None and c["var_pct"] >= UMBRAL_VARIACION_ALERTA and c["monto"] >= MONTO_MIN_ALERTA:
+                out.append(
+                    f"'{c['categoria']}' subió {c['var_pct']:.0f}% vs. el mismo tramo del mes anterior "
+                    f"({fmt_clp(c['anterior'])} → {fmt_clp(c['monto'])})."
+                )
     h = a["hormiga"]
     if h["total"] > 0:
         pct = h["total"] * 100.0 / a["gastos"] if a["gastos"] else 0
@@ -758,13 +912,18 @@ def resumen_para_llm(a: dict) -> str:
     lineas = [
         f"Período: {a['periodo']} (día {r['dia_actual']} de {r['dias_mes']}).",
         f"Ingresos: {fmt_clp(a['ingresos'])}. Gastos: {fmt_clp(a['gastos'])}. Balance: {fmt_clp(a['balance'])}.",
-        f"Gastos del mes anterior: {fmt_clp(a['gastos_anterior'])}; variación: {var}.",
+        f"Gastos del mes anterior hasta el día {a['dia_corte']}: {fmt_clp(a['gastos_anterior'])} "
+        f"(mes completo: {fmt_clp(a['gastos_anterior_completo'])}).",
+        f"Sin contar pagos fijos, a igual número de días: este mes {fmt_clp(a['gastos_no_fijos'])} vs. "
+        f"{fmt_clp(a['gastos_no_fijos_anterior'])} el mes anterior (variación: {var}).",
     ]
+    if r["dia_actual"] < DIAS_MIN_COMPARACION:
+        lineas.append(f"Aviso: solo han pasado {r['dia_actual']} días del mes; comparaciones y ritmo son poco fiables aún.")
     top = a["categorias"][:4]
     if top:
         partes = []
         for c in top:
-            v = f", {c['var_pct']:+.0f}% vs. mes anterior" if c["var_pct"] is not None else ""
+            v = f", {c['var_pct']:+.0f}% vs. mismo tramo del mes anterior" if c["var_pct"] is not None else ""
             partes.append(f"{c['categoria']} {fmt_clp(c['monto'])} ({c['pct']:.0f}%{v})")
         lineas.append("Categorías principales: " + "; ".join(partes) + ".")
     if a["concentracion_cuentas"]:
@@ -783,7 +942,8 @@ def resumen_para_llm(a: dict) -> str:
     dias = f"{r['dias_alcanza']:.0f} días" if r["dias_alcanza"] is not None else "no calculable (sin gasto variable)"
     lineas.append(
         f"Ritmo de gasto variable: {fmt_clp(r['ritmo_diario'])} por día; el dinero disponible tras pagos fijos "
-        f"({fmt_clp(r['disponible_tras_fijos'])}) alcanza {dias}; quedan {r['dias_restantes']} días del mes."
+        f"({fmt_clp(r['disponible_tras_fijos'])}; considera {fmt_clp(r['ingresos_pendientes_mes'])} de abonos por llegar este mes y, "
+        f"de las cuentas restringidas, solo lo que se alcanzará a gastar) alcanza {dias}; quedan {r['dias_restantes']} días del mes."
     )
     if r["fijos_pendientes"] > 0:
         lineas.append(f"Pagos fijos pendientes: {fmt_clp(r['fijos_pendientes'])}.")
@@ -792,15 +952,108 @@ def resumen_para_llm(a: dict) -> str:
     return "\n".join(lineas)
 
 
-def _numeros(texto: str) -> set[str]:
-    """Extrae los números de un texto normalizados (sin puntos ni comas): '$12.500' -> '12500'."""
-    return {re.sub(r"[.,]", "", t) for t in re.findall(r"\d[\d.,]*", texto or "") if re.sub(r"[.,]", "", t)}
+# Número con signo, símbolo y unidad opcionales. El signo solo cuenta si NO va pegado a una palabra o dígito
+# (así "2026-12" no se lee como "2026" y "-12").
+_RE_CIFRA = re.compile(r"(?<![\w.,])([+\-−–])?\s?(\$)?\s?(\d[\d.,]*\d|\d)(?:\s?(%)|\s(pesos|clp)\b)?", re.IGNORECASE)
+
+
+def _valor_cifra(crudo: str, es_dinero: bool = False) -> Decimal | None:
+    """
+    Convierte '90.000' -> 90000, '12,5' -> 12.5, '12.5' -> 12.5, '1.234,5' -> 1234.5.
+    Convención chilena: el punto agrupa miles (grupos de 3) y la coma es el decimal.
+    Si lleva símbolo de moneda ($ o CLP), también acepta comas de miles estilo inglés ('$12,500' -> 12500)
+    porque los modelos locales suelen mezclar formatos.
+    """
+    try:
+        if re.fullmatch(r"\d{1,3}(\.\d{3})+", crudo):                      # 1.234 / 1.234.567 -> miles
+            return Decimal(crudo.replace(".", ""))
+        if es_dinero and re.fullmatch(r"\d{1,3}(,\d{3})+", crudo):         # $12,500 -> miles (estilo inglés)
+            return Decimal(crudo.replace(",", ""))
+        if "," in crudo and "." in crudo:                                    # el último separador es el decimal
+            ult = max(crudo.rfind(","), crudo.rfind("."))
+            ent = re.sub(r"[.,]", "", crudo[:ult])
+            return Decimal(f"{ent}.{crudo[ult + 1:]}")
+        return Decimal(crudo.replace(",", "."))                              # 12,5 / 12.5 -> decimal
+    except InvalidOperation:
+        return None
+
+
+def _palabra(texto: str) -> str:
+    """Primeras 3 letras sin tildes ni mayúsculas ('días' -> 'dia'); '' si no hay palabra."""
+    s = unicodedata.normalize("NFKD", texto or "")
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
+    return s[:3]
+
+
+def _cifras(texto: str) -> list[dict]:
+    """
+    Extrae cada cifra con su significado mínimo: valor, tipo ('$', '%' o 'n'), signo EXPLÍCITO ('+', '-' o '')
+    y la palabra anterior/siguiente (para distinguir '3 patrones' de '3 compras').
+    Un número pelado >= 1000 se trata como dinero (el resumen siempre escribe los montos como $12.345).
+    """
+    # Las fechas AAAA-MM(-DD) se neutralizan: '2026-12' no es la cifra 12 ni un número restado
+    texto = re.sub(r"\b\d{4}-\d{2}(?:-\d{2})?\b", "FECHA", texto or "")
+    salida = []
+    for m in _RE_CIFRA.finditer(texto):
+        es_dinero = bool(m.group(2) or m.group(5))
+        valor = _valor_cifra(m.group(3), es_dinero=es_dinero)
+        if valor is None:
+            continue
+        tipo = "%" if m.group(4) else ("$" if es_dinero else "n")
+        if tipo == "n" and valor >= 1000:
+            tipo = "$"
+        signo = (m.group(1) or "")
+        signo = "-" if signo in ("-", "−", "–") else signo
+        if valor == 0:
+            signo = ""                                                      # '-0%' es 0%
+        sig = re.match(r"[^\w\d]*([^\W\d_]+)", texto[m.end():])
+        ant = re.search(r"([^\W\d_]+)[^\w]*$", texto[:m.start()])
+        salida.append({
+            "texto": m.group(0).strip(), "valor": valor, "tipo": tipo, "signo": signo,
+            "ant": _palabra(ant.group(1)) if ant else "", "sig": _palabra(sig.group(1)) if sig else "",
+        })
+    return salida
+
+
+def validar_cifras_detallado(texto_modelo: str, resumen: str) -> tuple[list[str], list[str]]:
+    """
+    Contrasta las cifras del modelo con las del resumen calculado por Python. Devuelve dos listas:
+
+    - no_verificadas: la cifra NO existe en el resumen con ese valor y ese tipo ($, %, número), o el modelo
+      escribió un signo explícito (+/-) que no coincide con el del resumen.
+    - dudosas: números chicos sueltos (< 1000, sin $ ni %) que sí existen en el resumen, pero rodeados de
+      palabras distintas ('3 compras' donde el resumen dice '3 patrones'): puede ser otra cosa.
+
+    LÍMITE (no se puede arreglar con regex): esto comprueba que la cifra EXISTA, no que se refiera a lo
+    correcto. Si el modelo dice 'transporte 45 %' y el 45 % del resumen era de comida, no se detecta.
+    """
+    base = _cifras(resumen)
+    estrictas = {(c["valor"], c["tipo"], c["signo"]) for c in base}
+    laxas = {(c["valor"], c["tipo"]) for c in base}
+    no_verificadas: list[str] = []
+    dudosas: list[str] = []
+    for c in _cifras(texto_modelo):
+        clave = (c["valor"], c["tipo"])
+        if c["signo"]:
+            ok = (c["valor"], c["tipo"], c["signo"]) in estrictas
+        else:
+            ok = clave in laxas
+        if not ok:
+            no_verificadas.append(c["texto"])
+            continue
+        if c["tipo"] == "n":
+            # Mismo número, pero ¿con la misma palabra al lado en el resumen? (si el modelo no deja contexto, se acepta)
+            ctx_modelo = {x for x in (c["ant"], c["sig"]) if x}
+            if ctx_modelo:
+                ctx_resumen = {x for b in base if (b["valor"], b["tipo"]) == clave for x in (b["ant"], b["sig"]) if x}
+                if not (ctx_modelo & ctx_resumen):
+                    dudosas.append(c["texto"])
+    return no_verificadas, dudosas
 
 
 def validar_cifras(texto_modelo: str, resumen: str) -> list[str]:
-    """Devuelve las cifras que el modelo escribió y que NO aparecen en el resumen calculado por Python."""
-    validas = _numeros(resumen)
-    return sorted(n for n in _numeros(texto_modelo) if n not in validas)
+    """Devuelve las cifras que el modelo escribió y que NO aparecen (con igual valor, tipo y signo) en el resumen."""
+    return validar_cifras_detallado(texto_modelo, resumen)[0]
 
 
 def comentar_con_ollama(resumen: str, modelo: str) -> dict:
@@ -834,9 +1087,10 @@ Responde ÚNICAMENTE con un JSON válido con esta forma:
     recorte = str(res.get("recorte", "")).strip()
     alertas = [str(x).strip() for x in (res.get("alertas") or []) if str(x).strip()][:3]
     todo = " ".join([diag, recorte] + alertas)
+    no_verif, dudosas = validar_cifras_detallado(todo, resumen)
     return {
         "diagnostico": diag, "recorte": recorte, "alertas": alertas,
-        "cifras_no_verificadas": validar_cifras(todo, resumen),
+        "cifras_no_verificadas": no_verif, "cifras_dudosas": dudosas,
     }
 
 

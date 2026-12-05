@@ -183,8 +183,14 @@ class PanelEconomia:
         ttk.Button(fila2, text="Aplicar", command=self.refrescar_libro).pack(side="left", padx=(0, 4))
         ttk.Button(fila2, text="Limpiar", command=self._limpiar_filtros_libro).pack(side="left")
 
-        self.lbl_libro_tot = ttk.Label(f, text="", font=("Sans", 10, "bold"))
-        self.lbl_libro_tot.pack(anchor="w", padx=8, pady=(4, 0))
+        barra_tot = ttk.Frame(f)
+        barra_tot.pack(fill="x", padx=8, pady=(4, 0))
+        self.lbl_libro_tot = ttk.Label(barra_tot, text="", font=("Sans", 10, "bold"))
+        self.lbl_libro_tot.pack(side="left")
+        ttk.Button(
+            barra_tot, text="Eliminar selección (ajusta saldos)", style="Danger.TButton",
+            command=self._borrar_libro,
+        ).pack(side="right")
         self.lbl_abonos_inicio = ttk.Label(f, text="", foreground="#86efac")
         self.lbl_abonos_inicio.pack(anchor="w", padx=8)
 
@@ -198,8 +204,7 @@ class PanelEconomia:
              ("detalle", "Detalle", 240)],
             on_delete=self._borrar_libro,
         )
-        ttk.Button(marco, text="Eliminar selección (ajusta saldos)", style="Danger.TButton",
-                   command=self._borrar_libro).pack(anchor="e", pady=(6, 0))
+
 
     def _limpiar_filtros_libro(self):
         self.cb_l_tipo.set("Todos")
@@ -660,7 +665,7 @@ class PanelEconomia:
         izq.grid(row=0, column=0, sticky="nsew", padx=(0, 3))
         self.txt_aud = scrolledtext.ScrolledText(izq, wrap="word", bg="#181818", fg="#e5e5e5", insertbackground="#ffffff", height=18)
         self.txt_aud.pack(fill="both", expand=True)
-        der = ttk.LabelFrame(panel, text="Comentario de Ollama (cifras verificadas contra el resumen)", padding=4)
+        der = ttk.LabelFrame(panel, text="Comentario de Ollama (sus cifras se contrastan con el resumen; no se comprueba a qué se refieren)", padding=4)
         der.grid(row=0, column=1, sticky="nsew", padx=(3, 0))
         self.txt_llm = scrolledtext.ScrolledText(der, wrap="word", bg="#181818", fg="#e5e5e5", insertbackground="#ffffff", height=18)
         self.txt_llm.pack(fill="both", expand=True)
@@ -717,8 +722,12 @@ class PanelEconomia:
             if res["alertas"]:
                 partes += ["", "Alertas:"] + [f"• {a}" for a in res["alertas"]]
             if res["cifras_no_verificadas"]:
-                partes += ["", "⚠ El modelo escribió cifras que NO están en el resumen calculado: "
+                partes += ["", "⚠ El modelo escribió cifras que NO están en el resumen calculado (o con otro signo): "
                            + ", ".join(res["cifras_no_verificadas"]) + ". Tómalas con cautela."]
+            if res.get("cifras_dudosas"):
+                partes += ["", "ℹ Cifras que existen en el resumen pero junto a otras palabras (pueden referirse a otra cosa): "
+                           + ", ".join(res["cifras_dudosas"]) + "."]
+            partes += ["", "Nota: que una cifra exista en el resumen no garantiza que el modelo la atribuya a lo correcto."]
             self.txt_llm.insert("1.0", "\n".join(partes))
         self.txt_llm.config(state="disabled")
 
