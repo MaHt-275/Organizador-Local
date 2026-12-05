@@ -1,0 +1,198 @@
+{
+  "temporada": "verano",
+  "tipo_comida": "almuerzo",
+  "recetas": [
+    {
+      "nombre": "Salteado de pechuga de pollo con brócoli, zanahoria y arroz blanco",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "pechuga de pollo", "cantidad": 180, "unidad": "g"},
+        {"ingrediente": "arroz", "cantidad": 80, "unidad": "g"},
+        {"ingrediente": "brocoli", "cantidad": 150, "unidad": "g"},
+        {"ingrediente": "zanahoria", "cantidad": 70, "unidad": "g"},
+        {"ingrediente": "ajo", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "salsa de soya", "cantidad": 15, "unidad": "ml"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Lava el arroz en un colador bajo agua fría hasta que el agua salga casi clara y escúrrelo bien.\n2. Pon el arroz en una olla pequeña con 160 ml de agua y una pizca de sal, lleva a hervor a fuego alto, tapa y baja a fuego mínimo por 15 minutos.\n3. Mientras se cocina el arroz, separa el brócoli en arbolitos pequeños, pela y corta la zanahoria en láminas finas en diagonal y pica el ajo muy fino.\n4. Corta la pechuga de pollo en tiras delgadas de unos 4 cm y mézclala en un bol con la mitad de la salsa de soya.\n5. Calienta una sartén amplia o wok a fuego medio-alto con el aceite durante 1 minuto.\n6. Agrega el pollo extendido en una sola capa y dóralo 3 minutos por lado hasta que tome color y esté cocido por dentro; retíralo a un plato.\n7. En la misma sartén a fuego medio-alto, saltea el ajo 20 segundos, agrega la zanahoria y el brócoli con 3 cucharadas de agua y tapa 4 minutos hasta que queden verde brillante y tiernos al dente.\n8. Reincorpora el pollo, añade el resto de la salsa de soya y saltea 1 minuto a fuego alto para integrar todo.\n9. Sirve el arroz blanco en la base del plato y acomoda el salteado de pollo y verduras encima."
+    },
+    {
+      "nombre": "Arroz salteado veraniego con huevo, zapallo italiano y cebollín",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "arroz", "cantidad": 90, "unidad": "g"},
+        {"ingrediente": "huevo", "cantidad": 2, "unidad": "unidad"},
+        {"ingrediente": "zapallo italiano", "cantidad": 150, "unidad": "g"},
+        {"ingrediente": "cebollin", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "zanahoria", "cantidad": 60, "unidad": "g"},
+        {"ingrediente": "salsa de soya", "cantidad": 15, "unidad": "ml"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Si no tienes arroz cocido frío del día anterior, cocina el arroz con 180 ml de agua a fuego mínimo por 15 minutos y extiéndelo en un plato para que pierda vapor.\n2. Lava y corta el zapallo italiano en cubos pequeños de 1 cm, ralla la zanahoria y pica el cebollín separando la parte blanca de la verde.\n3. Bate los 2 huevos en un bol pequeño con una pizca de sal.\n4. Calienta una sartén grande a fuego medio con la mitad del aceite y cuaja los huevos revolviendo rápido durante 1 minuto hasta formar trozos pequeños; retíralos a un plato.\n5. Sube a fuego medio-alto, agrega el resto del aceite y saltea la parte blanca del cebollín junto con la zanahoria durante 2 minutos.\n6. Incorpora el zapallo italiano y saltea 3 minutos más sin dejar de mover hasta que dore ligeramente sin soltar demasiada agua.\n7. Agrega el arroz cocido, presiona suavemente para soltar grumos y saltea 2 minutos a fuego alto.\n8. Vierte la salsa de soya por el borde de la sartén, devuelve el huevo revuelto y mezcla 1 minuto.\n9. Apaga el fuego, espolvorea la parte verde del cebollín por encima y sirve de inmediato."
+    },
+    {
+      "nombre": "Tallarines estilo chow mein saludable con cerdo magro y repollo",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "fideos", "cantidad": 80, "unidad": "g"},
+        {"ingrediente": "lomo de cerdo", "cantidad": 160, "unidad": "g"},
+        {"ingrediente": "repollo", "cantidad": 140, "unidad": "g"},
+        {"ingrediente": "zanahoria", "cantidad": 70, "unidad": "g"},
+        {"ingrediente": "ajo", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "salsa de soya", "cantidad": 15, "unidad": "ml"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Pon a hervir una olla con agua y sal a fuego alto; cocina los fideos 1 minuto menos de lo indicado en el envase, escúrrelos y pásalos por agua fría para cortar la cocción.\n2. Corta el lomo de cerdo en tiras muy finas, retira cualquier grasa visible y condimenta con pimienta.\n3. Lava y corta el repollo en tiras delgadas, pela la zanahoria y córtala en bastones finos (juliana) y pica el ajo.\n4. Calienta una sartén grande a fuego medio-alto con el aceite durante 1 minuto.\n5. Sella las tiras de cerdo durante 4 minutos revolviendo ocasionalmente hasta que estén bien doradas y cocidas; retira a un plato.\n6. En la misma sartén a fuego alto, saltea el ajo 15 segundos y añade el repollo y la zanahoria con 2 cucharadas de agua.\n7. Cocina 3 minutos moviendo constantemente hasta que el repollo baje su volumen pero mantenga textura crujiente.\n8. Agrega los fideos escurridos, el cerdo y la salsa de soya; saltea todo junto 2 minutos a fuego alto.\n9. Rectifica la sazón y sirve caliente en un plato hondo."
+    },
+    {
+      "nombre": "Pollo agridulce liviano al sartén con pimentón, cebolla y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "pechuga de pollo", "cantidad": 180, "unidad": "g"},
+        {"ingrediente": "arroz", "cantidad": 80, "unidad": "g"},
+        {"ingrediente": "pimenton rojo", "cantidad": 100, "unidad": "g"},
+        {"ingrediente": "cebolla", "cantidad": 0.5, "unidad": "unidad"},
+        {"ingrediente": "tomate", "cantidad": 120, "unidad": "g"},
+        {"ingrediente": "vinagre", "cantidad": 10, "unidad": "ml"},
+        {"ingrediente": "salsa de soya", "cantidad": 10, "unidad": "ml"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Cocina el arroz en una olla pequeña con 160 ml de agua y sal a fuego mínimo tapado durante 15 minutos.\n2. Corta la pechuga de pollo en cubos de 2 cm y sazona con sal y pimienta.\n3. Corta el pimentón rojo y la cebolla en cuadrados medianos de 2 cm y ralla o pica muy fino el tomate para la base de la salsa.\n4. Mezcla en un vaso el vinagre, la salsa de soya y 3 cucharadas de agua.\n5. Calienta una sartén a fuego medio-alto con el aceite y dora los cubos de pollo 3 minutos por lado hasta sellarlos bien; retíralos.\n6. En la misma sartén a fuego medio-alto, saltea la cebolla y el pimentón durante 3 minutos hasta que empiecen a ablandarse en los bordes.\n7. Agrega el tomate picado y cocina 2 minutos a fuego medio hasta que suelte su jugo.\n8. Incorpora la mezcla de vinagre y soya junto con el pollo, baja a fuego medio-bajo y cocina 3 minutos hasta que la salsa espese ligeramente y brille.\n9. Sirve el arroz acompañado del pollo agridulce y sus verduras."
+    },
+    {
+      "nombre": "Salteado de carne magra con porotos verdes, pimentón y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "posta rosada", "cantidad": 170, "unidad": "g"},
+        {"ingrediente": "arroz", "cantidad": 80, "unidad": "g"},
+        {"ingrediente": "porotos verdes", "cantidad": 150, "unidad": "g"},
+        {"ingrediente": "pimenton rojo", "cantidad": 80, "unidad": "g"},
+        {"ingrediente": "ajo", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "salsa de soya", "cantidad": 15, "unidad": "ml"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Cocina el arroz con 160 ml de agua y una pizca de sal a fuego mínimo tapado por 15 minutos.\n2. Lava los porotos verdes, retira las puntas y córtalos en trozos de 3 cm; corta el pimentón en tiras y pica el ajo.\n3. Corta la posta rosada en láminas finas en contra de la fibra para que quede blanda y mézclala con la mitad de la salsa de soya.\n4. Calienta una sartén a fuego alto con la mitad del aceite y sella la carne en una sola capa durante 2 minutos sin moverla; luego saltea 1 minuto más y retira a un plato.\n5. Agrega el resto del aceite a la sartén a fuego medio-alto, añade los porotos verdes con 4 cucharadas de agua y tapa 4 minutos hasta que estén tiernos pero firmes.\n6. Destapa, deja evaporar el líquido restante e incorpora el ajo y el pimentón rojo; saltea 2 minutos.\n7. Devuelve la carne con sus jugos a la sartén y añade el resto de la salsa de soya.\n8. Mezcla enérgicamente a fuego alto durante 1 minuto para impregnar todo con el sabor.\n9. Sirve inmediatamente junto a la porción de arroz blanco."
+    },
+    {
+      "nombre": "Bowl frío de fideos estilo chino con pollo desmenuzado y pepino",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "fideos", "cantidad": 80, "unidad": "g"},
+        {"ingrediente": "pechuga de pollo", "cantidad": 170, "unidad": "g"},
+        {"ingrediente": "pepino", "cantidad": 140, "unidad": "g"},
+        {"ingrediente": "zanahoria", "cantidad": 70, "unidad": "g"},
+        {"ingrediente": "cebollin", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "salsa de soya", "cantidad": 15, "unidad": "ml"},
+        {"ingrediente": "vinagre", "cantidad": 10, "unidad": "ml"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Pon a hervir agua en una olla mediana; cocina la pechuga de pollo a fuego medio durante 12 minutos hasta que esté cocida, retírala y desmenúzala con dos tenedores.\n2. En agua hirviendo con sal, cocina los fideos según el envase, escúrrelos y enjuágalos abundantemente con agua fría para dejarlos frescos y sueltos.\n3. Lava el pepino, retira las semillas con una cuchara si son grandes y córtalo en bastones finos.\n4. Pela y ralla la zanahoria en tiras largas y pica el cebollín en aros delgados.\n5. En un frasco o bol pequeño, mezcla la salsa de soya, el vinagre, el aceite y 1 cucharada de agua fría hasta emulsionar el aliño.\n6. Coloca los fideos fríos en el fondo de un bol amplio.\n7. Distribuye encima el pollo desmenuzado, el pepino y la zanahoria en secciones ordenadas.\n8. Baña todo con el aliño justo antes de comer, espolvorea el cebollín y mezcla bien."
+    },
+    {
+      "nombre": "Salteado clásico chino de huevo revuelto con tomate y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "baja",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "huevo", "cantidad": 3, "unidad": "unidad"},
+        {"ingrediente": "tomate", "cantidad": 220, "unidad": "g"},
+        {"ingrediente": "arroz", "cantidad": 90, "unidad": "g"},
+        {"ingrediente": "cebollin", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "ajo", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Cocina el arroz en una olla pequeña con 180 ml de agua y sal a fuego mínimo tapado durante 15 minutos.\n2. Lava los tomates, córtalos en gajos medianos y pica el ajo y el cebollín.\n3. Bate los 3 huevos en un bol con una pizca de sal y 1 cucharada de agua para que queden más esponjosos.\n4. Calienta una sartén antiadherente a fuego medio con la mitad del aceite y vierte los huevos batidos.\n5. Empuja suavemente los bordes hacia el centro durante 1 a 2 minutos hasta que cuajen en trozos grandes y jugosos; retira a un plato.\n6. En la misma sartén a fuego medio-alto, agrega el resto del aceite y saltea el ajo y la parte blanca del cebollín por 20 segundos.\n7. Incorpora los gajos de tomate con una pizca de sal y 2 cucharadas de agua; cocina a fuego medio 3 minutos hasta que el tomate se ablande y forme una salsa ligera.\n8. Devuelve los huevos a la sartén, mezcla suavemente 30 segundos para que absorban el jugo del tomate y apaga el fuego.\n9. Sirve el arroz en un bol, vuelca el salteado de tomate y huevo encima y decora con la parte verde del cebollín."
+    },
+    {
+      "nombre": "Pechuga de pollo al vapor estilo cantonés con arroz y espinaca",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "pechuga de pollo", "cantidad": 180, "unidad": "g"},
+        {"ingrediente": "arroz", "cantidad": 85, "unidad": "g"},
+        {"ingrediente": "espinaca", "cantidad": 120, "unidad": "g"},
+        {"ingrediente": "cebollin", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "ajo", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "salsa de soya", "cantidad": 15, "unidad": "ml"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Cocina el arroz con 170 ml de agua y una pizca de sal a fuego mínimo tapado durante 15 minutos.\n2. Filetea la pechuga de pollo en láminas parejas de 1 cm de grosor para que se cocine rápido y uniforme.\n3. Pica el ajo en láminas finas, corta el cebollín en tiras delgadas y lava bien las hojas de espinaca.\n4. Coloca el pollo en un plato resistente al calor, reparte encima el ajo, la mitad del cebollín y la salsa de soya.\n5. Pon 3 cm de agua a hervir en una olla ancha con rejilla o colador metálico, apoya el plato con el pollo encima, tapa y cocina al vapor a fuego medio durante 12 minutos hasta que el pollo esté completamente blanco y tierno.\n6. Mientras tanto, en una sartén aparte a fuego medio con el aceite y 2 cucharadas de agua, saltea la espinaca 2 minutos hasta que apenas se ablande.\n7. Retira el plato del vapor con cuidado, espolvorea el resto del cebollín fresco sobre el pollo.\n8. Sirve el arroz blanco junto a la espinaca salteada y el pollo bañado en su propio jugo de cocción."
+    },
+    {
+      "nombre": "Salteado ligero de pollo con champiñones, zapallo italiano y arroz",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "pechuga de pollo", "cantidad": 170, "unidad": "g"},
+        {"ingrediente": "champinones", "cantidad": 120, "unidad": "g"},
+        {"ingrediente": "zapallo italiano", "cantidad": 140, "unidad": "g"},
+        {"ingrediente": "arroz", "cantidad": 80, "unidad": "g"},
+        {"ingrediente": "ajo", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "salsa de soya", "cantidad": 15, "unidad": "ml"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Cocina el arroz con 160 ml de agua y sal a fuego mínimo tapado durante 15 minutos.\n2. Limpia los champiñones con un paño húmedo y lamínalos; corta el zapallo italiano en medias lunas finas y pica el ajo.\n3. Corta la pechuga de pollo en cubos pequeños de 2 cm y sazona con pimienta.\n4. Calienta una sartén grande a fuego medio-alto con el aceite durante 1 minuto.\n5. Dora el pollo durante 4 minutos hasta sellarlo bien por fuera; retíralo a un plato.\n6. En la misma sartén a fuego alto, saltea los champiñones 3 minutos sin moverlos demasiado al principio para que doren en vez de hervirse.\n7. Añade el ajo y el zapallo italiano y saltea 3 minutos más hasta que las verduras estén tiernas.\n8. Reincorpora el pollo, agrega la salsa de soya y 2 cucharadas de agua para desglasar el fondo, cocinando 1 minuto a fuego medio.\n9. Sirve caliente acompañando el arroz blanco."
+    },
+    {
+      "nombre": "Ensalada tibia estilo chino de lentejas, pepino, tomate y pollo",
+      "tipo_comida": "almuerzo",
+      "energia": "normal",
+      "kcal": 0,
+      "proteina_g": 0,
+      "carbo_g": 0,
+      "grasa_g": 0,
+      "ingredientes": [
+        {"ingrediente": "lentejas", "cantidad": 70, "unidad": "g"},
+        {"ingrediente": "pechuga de pollo", "cantidad": 150, "unidad": "g"},
+        {"ingrediente": "pepino", "cantidad": 120, "unidad": "g"},
+        {"ingrediente": "tomate", "cantidad": 120, "unidad": "g"},
+        {"ingrediente": "cebollin", "cantidad": 1, "unidad": "unidad"},
+        {"ingrediente": "salsa de soya", "cantidad": 15, "unidad": "ml"},
+        {"ingrediente": "vinagre", "cantidad": 10, "unidad": "ml"},
+        {"ingrediente": "aceite", "cantidad": 5, "unidad": "ml"}
+      ],
+      "pasos": "1. Lava las lentejas y cocínalas en una olla con abundante agua y una pizca de sal a fuego medio durante 20 minutos hasta que estén tiernas pero enteras; escúrrelas y déjalas entibiar.\n2. Corta la pechuga de pollo en tiras delgadas y sazona con sal y pimienta.\n3. Lava y corta el pepino y el tomate en cubos medianos, y pica el cebollín en rodajas finas.\n4. Calienta una sartén a fuego medio-alto con la mitad del aceite y dora las tiras de pollo 3 minutos por lado.\n5. Agrega 2 cucharadas de agua a la sartén para desglasar, baja a fuego medio y tapa 2 minutos hasta que el pollo esté jugoso.\n6. En un bol pequeño, mezcla la salsa de soya, el vinagre y el resto del aceite.\n7. Coloca las lentejas tibias en un bol amplio junto con el pepino, el tomate y el cebollín.\n8. Incorpora el pollo dorado, vierte el aliño por encima, mezcla suavemente y sirve de inmediato."
+    }
+  ]
+}

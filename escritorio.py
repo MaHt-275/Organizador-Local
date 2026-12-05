@@ -1,6 +1,9 @@
 import json
 import os
+import re
 import threading
+import time
+from datetime import datetime
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext, filedialog
 
@@ -173,25 +176,54 @@ class OrganizadorApp(tk.Tk):
         return tree
 
     # =========================================================================
-    # PESTAÑA 1: PLANIFICACIÓN (Subsecciones: Menú Semanal | Lista de Compras)
+    # PESTAÑA 1: PLANIFICACIÓN (Generación | Menú Semanal | Compras | Calendario)
     # =========================================================================
     def _construir_tab_planificacion(self):
-        top = ttk.LabelFrame(self.tab_plan, text="Resumen y Generación", padding=10)
-        top.pack(fill="x", padx=8, pady=(8, 4))
+        sub_plan = ttk.Notebook(self.tab_plan, style="Sub.TNotebook")
+        self.sub_plan = sub_plan
+        sub_plan.pack(fill="both", expand=True, padx=8, pady=8)
 
-        self.lbl_presupuesto = ttk.Label(top, text="", font=("Sans", 11, "bold"))
+        sp_gen = ttk.Frame(sub_plan)
+        sp_menu = ttk.Frame(sub_plan)
+        sp_compras = ttk.Frame(sub_plan)
+        sub_plan.add(sp_gen, text="  Generación y Resumen  ")
+        sub_plan.add(sp_menu, text="  Menú Semanal  ")
+        sub_plan.add(sp_compras, text="  Lista de Compras  ")
+
+        # --- Sub 1.1: Generación y Resumen (pantalla completa, sin aplastar el plan) ---
+        resumen_grid = ttk.Frame(sp_gen)
+        resumen_grid.pack(fill="x", padx=4, pady=(6, 4))
+        resumen_grid.columnconfigure(0, weight=1)
+        resumen_grid.columnconfigure(1, weight=1)
+
+        f_ppto = ttk.LabelFrame(resumen_grid, text="Presupuesto y Cupos Semanales", padding=10)
+        f_ppto.grid(row=0, column=0, sticky="nsew", padx=(0, 4))
+
+        self.lbl_presupuesto = ttk.Label(f_ppto, text="", font=("Sans", 11, "bold"))
         self.lbl_presupuesto.pack(anchor="w")
 
-        self.lbl_detalle_presupuesto = ttk.Label(top, text="", foreground="#aaaaaa")
-        self.lbl_detalle_presupuesto.pack(anchor="w", pady=(2, 2))
+        self.lbl_detalle_presupuesto = ttk.Label(f_ppto, text="", foreground="#cccccc", wraplength=510, justify="left")
+        self.lbl_detalle_presupuesto.pack(anchor="w", pady=(4, 2))
 
-        self.lbl_estructura_dieta = ttk.Label(top, text="", foreground="#86efac")
-        self.lbl_estructura_dieta.pack(anchor="w", pady=(0, 2))
+        self.lbl_cupos_canal = ttk.Label(f_ppto, text="", foreground="#93c5fd", wraplength=510, justify="left")
+        self.lbl_cupos_canal.pack(anchor="w", pady=(2, 0))
 
-        self.lbl_objetivo_fisico = ttk.Label(top, text="", foreground="#fcd34d")
-        self.lbl_objetivo_fisico.pack(anchor="w", pady=(0, 8))
+        f_perf_res = ttk.LabelFrame(resumen_grid, text="Perfil Nutricional y Contexto", padding=10)
+        f_perf_res.grid(row=0, column=1, sticky="nsew", padx=(4, 0))
 
-        ctrl = ttk.Frame(top, style="Card.TFrame")
+        self.lbl_estructura_dieta = ttk.Label(f_perf_res, text="", foreground="#86efac", wraplength=510, justify="left")
+        self.lbl_estructura_dieta.pack(anchor="w", pady=(0, 4))
+
+        self.lbl_objetivo_fisico = ttk.Label(f_perf_res, text="", foreground="#fcd34d", wraplength=510, justify="left")
+        self.lbl_objetivo_fisico.pack(anchor="w", pady=(0, 4))
+
+        self.lbl_ultimo_plan_info = ttk.Label(f_perf_res, text="", foreground="#cbd5e1", wraplength=510, justify="left")
+        self.lbl_ultimo_plan_info.pack(anchor="w")
+
+        f_ctrl = ttk.LabelFrame(sp_gen, text="Control de Generación y Sincronización", padding=10)
+        f_ctrl.pack(fill="x", padx=4, pady=4)
+
+        ctrl = ttk.Frame(f_ctrl, style="Card.TFrame")
         ctrl.pack(fill="x")
 
         ttk.Label(ctrl, text="Modelo Ollama:").pack(side="left", padx=(0, 6))
@@ -216,37 +248,75 @@ class OrganizadorApp(tk.Tk):
         )
         self.btn_sync_movil.pack(side="right")
 
-        self.lbl_estado_gen = ttk.Label(ctrl, text="", foreground="#93c5fd")
-        self.lbl_estado_gen.pack(side="left", padx=12)
+        f_prog = ttk.LabelFrame(sp_gen, text="Progreso de Generación y Diagnóstico del Plan", padding=10)
+        f_prog.pack(fill="both", expand=True, padx=4, pady=(4, 6))
 
-        row_pb = ttk.Frame(top, style="Card.TFrame")
-        row_pb.pack(fill="x", pady=(8, 0))
+        row_status = ttk.Frame(f_prog, style="Card.TFrame")
+        row_status.pack(fill="x", pady=(0, 6))
+        self.lbl_estado_gen = ttk.Label(row_status, text="Listo para generar un nuevo plan semanal.", foreground="#93c5fd", font=("Sans", 10, "bold"))
+        self.lbl_estado_gen.pack(side="left")
+        self.lbl_tiempo_ia = ttk.Label(row_status, text="", foreground="#fcd34d")
+        self.lbl_tiempo_ia.pack(side="right")
+
+        row_pb = ttk.Frame(f_prog, style="Card.TFrame")
+        row_pb.pack(fill="x", pady=(0, 8))
         self.pb_ia = ttk.Progressbar(
             row_pb, style="IA.Horizontal.TProgressbar", mode="determinate", maximum=100, value=0
         )
         self.pb_ia.pack(side="left", fill="x", expand=True)
-        self.lbl_pct_ia = ttk.Label(row_pb, text="0%", width=6, anchor="e", foreground="#93c5fd")
+        self.lbl_pct_ia = ttk.Label(row_pb, text="0%", width=6, anchor="e", foreground="#93c5fd", font=("Sans", 10, "bold"))
         self.lbl_pct_ia.pack(side="left", padx=(8, 0))
+
+        self.txt_log_gen = scrolledtext.ScrolledText(
+            f_prog, wrap="word", bg="#181818", fg="#e5e5e5",
+            font=("Monospace", 9), insertbackground="#ffffff", borderwidth=0, padx=10, pady=8
+        )
+        self.txt_log_gen.pack(fill="both", expand=True)
+        self.txt_log_gen.config(state="disabled")
+
         self._cancel_ia_event = threading.Event()
+        self._generando_ia = False
+        self._inicio_gen_ts: float | None = None
+        self._ultimo_log_fase: str = ""
+        self._ultimo_log_pct: int = -1
 
-        sub_plan = ttk.Notebook(self.tab_plan, style="Sub.TNotebook")
-        self.sub_plan = sub_plan
-        sub_plan.pack(fill="both", expand=True, padx=8, pady=(4, 8))
+        # --- Sub 1.2: Menú Semanal (100% de altura dedicada al plan) ---
+        self._menu_items_cache: dict[str, tuple[dict, str, dict]] = {}
 
-        sp_menu = ttk.Frame(sub_plan)
-        sp_compras = ttk.Frame(sub_plan)
-        sub_plan.add(sp_menu, text="  Menú Semanal  ")
-        sub_plan.add(sp_compras, text="  Lista de Compras  ")
+        self.lbl_resumen_plan = ttk.Label(
+            sp_menu, text="", foreground="#93c5fd", wraplength=1080, justify="left"
+        )
+        self.lbl_resumen_plan.pack(anchor="w", padx=8, pady=(6, 2))
 
-        frame_menu = ttk.LabelFrame(sp_menu, text="Recetario Semanal (Multi-comida con ajuste de porciones)", padding=8)
-        frame_menu.pack(fill="both", expand=True, padx=4, pady=6)
-        self.txt_menu = scrolledtext.ScrolledText(
-            frame_menu, wrap="word", bg="#181818", fg="#e5e5e5",
+        paned_menu = ttk.PanedWindow(sp_menu, orient="horizontal")
+        paned_menu.pack(fill="both", expand=True, padx=4, pady=(2, 6))
+
+        frame_menu_izq = ttk.LabelFrame(paned_menu, text="Plan de la Semana (clic en un plato para ver receta)", padding=6)
+        frame_menu_der = ttk.LabelFrame(paned_menu, text="Detalle de Receta y Paso a Paso", padding=6)
+        paned_menu.add(frame_menu_izq, weight=3)
+        paned_menu.add(frame_menu_der, weight=2)
+
+        self.tree_menu = self._crear_tree_con_scroll(
+            frame_menu_izq,
+            ("dia", "comida", "plato", "kcal", "prot"),
+            [
+                ("dia", "Día", 90),
+                ("comida", "Comida", 85),
+                ("plato", "Plato", 310),
+                ("kcal", "Kcal", 60),
+                ("prot", "Prot(g)", 60),
+            ],
+        )
+        self.tree_menu.bind("<<TreeviewSelect>>", lambda _e: self._mostrar_detalle_menu())
+
+        self.txt_menu_detalle = scrolledtext.ScrolledText(
+            frame_menu_der, wrap="word", bg="#181818", fg="#e5e5e5",
             font=("Sans", 10), insertbackground="#ffffff", borderwidth=0, padx=10, pady=10
         )
-        self.txt_menu.pack(fill="both", expand=True)
-        self.txt_menu.config(state="disabled")
+        self.txt_menu_detalle.pack(fill="both", expand=True)
+        self.txt_menu_detalle.config(state="disabled")
 
+        # --- Sub 1.3: Lista de Compras (100% de altura) ---
         frame_compras = ttk.LabelFrame(sp_compras, text="Faltantes a Comprar (ya descontada tu despensa)", padding=8)
         frame_compras.pack(fill="both", expand=True, padx=4, pady=6)
 
@@ -268,9 +338,31 @@ class OrganizadorApp(tk.Tk):
             ],
         )
 
+    def _escribir_log_gen(self, linea: str, limpiar: bool = False):
+        self.txt_log_gen.config(state="normal")
+        if limpiar:
+            self.txt_log_gen.delete("1.0", "end")
+        ts = datetime.now().strftime("%H:%M:%S")
+        self.txt_log_gen.insert("end", f"[{ts}] {linea}\n")
+        self.txt_log_gen.see("end")
+        self.txt_log_gen.config(state="disabled")
+
+    def _tick_tiempo_ia(self):
+        if not self._generando_ia or self._inicio_gen_ts is None:
+            return
+        trans = int(time.monotonic() - self._inicio_gen_ts)
+        mins, segs = divmod(trans, 60)
+        self.lbl_tiempo_ia.config(text=f"Tiempo: {mins:02d}:{segs:02d}")
+        self.after(1000, self._tick_tiempo_ia)
+
     def _iniciar_generacion(self):
         modelo = self.var_modelo.get().strip() or DEFAULT_MODEL
         self._cancel_ia_event.clear()
+        self._generando_ia = True
+        self._inicio_gen_ts = time.monotonic()
+        self._ultimo_log_fase = ""
+        self._ultimo_log_pct = -1
+
         self.btn_generar.config(state="disabled")
         self.btn_abortar.config(state="normal")
         self.pb_ia.stop()
@@ -278,6 +370,9 @@ class OrganizadorApp(tk.Tk):
         self.pb_ia.start(12)
         self.lbl_pct_ia.config(text="...")
         self.lbl_estado_gen.config(text=f"Iniciando generación con {modelo}...")
+        self.lbl_tiempo_ia.config(text="Tiempo: 00:00")
+        self._escribir_log_gen(f"=== Nueva generación iniciada (modelo: {modelo}) ===", limpiar=True)
+        self._tick_tiempo_ia()
         threading.Thread(target=self._hilo_ollama, args=(modelo,), daemon=True).start()
 
     def _abortar_generacion(self):
@@ -285,6 +380,7 @@ class OrganizadorApp(tk.Tk):
             self._cancel_ia_event.set()
             self.btn_abortar.config(state="disabled")
             self.lbl_estado_gen.config(text="Abortando generación de IA (cerrando conexión con Ollama)...")
+            self._escribir_log_gen("Solicitud de aborto enviada; cerrando conexión con Ollama...")
 
     def _actualizar_progreso_ia(self, pct: int, msg: str):
         p = max(0, min(100, int(pct)))
@@ -300,6 +396,13 @@ class OrganizadorApp(tk.Tk):
             self.pb_ia["value"] = p
             self.lbl_pct_ia.config(text=f"{p}%")
         self.lbl_estado_gen.config(text=msg)
+
+        # Evitar saturar el log con cada token: registrar al cambiar de fase o cada 10%
+        fase = msg.split("(")[0].strip()
+        if fase != self._ultimo_log_fase or (p - self._ultimo_log_pct) >= 10:
+            self._ultimo_log_fase = fase
+            self._ultimo_log_pct = p
+            self._escribir_log_gen(f"[{p:3d}%] {msg}")
 
     def _hilo_ollama(self, modelo: str):
         def _on_prog(pct: int, msg: str):
@@ -320,6 +423,11 @@ class OrganizadorApp(tk.Tk):
             self.after(0, lambda: self._fin_generacion(msg, abortado=False))
 
     def _fin_generacion(self, error: str | None, abortado: bool = False):
+        trans = int(time.monotonic() - self._inicio_gen_ts) if self._inicio_gen_ts else 0
+        mins, segs = divmod(trans, 60)
+        self._generando_ia = False
+        self._inicio_gen_ts = None
+
         self.btn_generar.config(state="normal")
         self.btn_abortar.config(state="disabled")
         self.pb_ia.stop()
@@ -328,19 +436,71 @@ class OrganizadorApp(tk.Tk):
             self.pb_ia["value"] = 0
             self.lbl_pct_ia.config(text="0%")
             self.lbl_estado_gen.config(text="Generación abortada por el usuario.")
+            self._escribir_log_gen(f"Generación abortada tras {mins:02d}:{segs:02d}.")
         elif error:
             self.pb_ia["value"] = 0
             self.lbl_pct_ia.config(text="0%")
-            self.lbl_estado_gen.config(text="")
+            self.lbl_estado_gen.config(text="Error al generar plan.")
+            self._escribir_log_gen(f"ERROR tras {mins:02d}:{segs:02d}: {error}")
             messagebox.showerror("Error al generar plan", error)
         else:
             self.pb_ia["value"] = 100
             self.lbl_pct_ia.config(text="100%")
-            self.lbl_estado_gen.config(text="Plan semanal generado.")
+            self.lbl_estado_gen.config(text=f"Plan semanal generado en {mins:02d}:{segs:02d}.")
+            self._escribir_log_gen(f"[100%] Plan completado y guardado en {mins:02d}:{segs:02d}.")
             self.refrescar_todo()
 
     def _abrir_sync_movil(self):
         SyncDialog(self, on_sync_done=self.refrescar_todo)
+
+    @staticmethod
+    def _parsear_pasos(raw: str) -> list[str]:
+        limpio = str(raw or "").strip()
+        if not limpio:
+            return []
+        partes = limpio.splitlines() if "\n" in limpio else re.split(r"(?<=[.;])\s+", limpio)
+        pasos = []
+        for p in partes:
+            s = re.sub(r"^(\d+[\.\)\-]\s*|[-•*]\s*)", "", p.strip()).strip()
+            if s:
+                pasos.append(s)
+        return pasos
+
+    def _mostrar_detalle_menu(self):
+        sel = self.tree_menu.selection()
+        self.txt_menu_detalle.config(state="normal")
+        self.txt_menu_detalle.delete("1.0", "end")
+        if not sel or sel[0] not in self._menu_items_cache:
+            self.txt_menu_detalle.insert("1.0", "Selecciona una comida a la izquierda para ver ingredientes y paso a paso.")
+            self.txt_menu_detalle.config(state="disabled")
+            return
+
+        dia_obj, tipo_c, rec = self._menu_items_cache[sel[0]]
+        fac = dia_obj.get("factor_porcion", 1.0)
+        fac_txt = f"  [Porción x{fac}]" if fac != 1.0 else ""
+        tag = "  [Baja energía <15m]" if rec.get("energia") == "baja" else ""
+
+        lineas = [
+            f"{dia_obj.get('dia', '').upper()} — {tipo_c.upper()}{tag}{fac_txt}",
+            rec.get("nombre", ""),
+            f"{rec.get('kcal', 0)} kcal  |  P:{rec.get('proteina_g', 0)}g  C:{rec.get('carbo_g', 0)}g  G:{rec.get('grasa_g', 0)}g",
+            "",
+            "INGREDIENTES:",
+        ]
+        for i in rec.get("ingredientes", []):
+            lineas.append(f"  • {i['ingrediente']}: {i['cantidad']} {i['unidad']}")
+
+        lineas.append("")
+        lineas.append("PREPARACIÓN PASO A PASO:")
+        pasos = self._parsear_pasos(rec.get("pasos", ""))
+        if pasos:
+            for idx, paso in enumerate(pasos, start=1):
+                lineas.append(f"  {idx}. {paso}")
+        else:
+            lineas.append("  (Sin pasos detallados aún)")
+
+        self.txt_menu_detalle.insert("1.0", "\n".join(lineas))
+        self.txt_menu_detalle.config(state="disabled")
 
     # =========================================================================
     # PESTAÑA 2: ECONOMÍA (Movimientos | Cuentas y Pagos Fijos | Gráfico)
@@ -801,10 +961,12 @@ class OrganizadorApp(tk.Tk):
             on_delete=self._eliminar_receta,
         )
         self.tree_recetas.bind("<Double-1>", self._ver_detalle_receta)
+        self.tree_recetas.bind("<Return>", self._ver_detalle_receta)
 
         bar_rec_crud = ttk.Frame(f_rec, style="Card.TFrame")
         bar_rec_crud.pack(fill="x", pady=(8, 0))
         ttk.Button(bar_rec_crud, text="+ Nueva Receta", style="Success.TButton", command=self._abrir_nueva_receta).pack(side="left", padx=(0, 6))
+        ttk.Button(bar_rec_crud, text="Ver receta", command=self._ver_detalle_receta).pack(side="left", padx=(0, 6))
         ttk.Button(bar_rec_crud, text="Editar seleccionada", command=self._abrir_editar_receta).pack(side="left", padx=(0, 6))
         ttk.Button(bar_rec_crud, text="Importar JSON", command=self._importar_recetas_json).pack(side="left", padx=(0, 6))
         ttk.Button(bar_rec_crud, text="Exportar JSON", command=self._exportar_recetas_json).pack(side="left", padx=(0, 6))
@@ -1048,18 +1210,35 @@ class OrganizadorApp(tk.Tk):
     def _ver_detalle_receta(self, _event=None):
         sel = self.tree_recetas.selection()
         if not sel:
+            messagebox.showwarning("Atención", "Selecciona una receta de la tabla para ver.")
             return
         rec_id = int(self.tree_recetas.item(sel[0])["values"][0])
         with db.get_connection() as conn:
             r = conn.execute("SELECT * FROM recetas WHERE id = ?", (rec_id,)).fetchone()
         if not r:
             return
-        ings = "\n".join(f"  - {i['ingrediente']}: {i['cantidad']} {i['unidad']}" for i in json.loads(r["ingredientes_json"]))
-        messagebox.showinfo(
-            r["nombre"],
-            f"Comida: {r['tipo_comida'].capitalize()} | Energía: {r['energia']}\n"
-            f"Nutrición: {r['kcal']} kcal | Prot: {r['proteina_g']}g | Carb: {r['carbo_g']}g | Grasa: {r['grasa_g']}g\n\n"
-            f"Ingredientes:\n{ings}\n\nPreparación:\n{r['pasos']}",
+        datos = {
+            "id": r["id"],
+            "nombre": r["nombre"],
+            "tipo_comida": r["tipo_comida"],
+            "energia": r["energia"],
+            "temporada": r["temporada"] if "temporada" in r.keys() else "",
+            "kcal": r["kcal"],
+            "proteina_g": r["proteina_g"],
+            "carbo_g": r["carbo_g"],
+            "grasa_g": r["grasa_g"],
+            "ingredientes": json.loads(r["ingredientes_json"]),
+            "pasos": r["pasos"],
+        }
+        RecetaViewerDialog(
+            self,
+            receta=datos,
+            on_edit=lambda d=datos: RecetaDialog(
+                self,
+                modelo=self.var_modelo.get().strip() or DEFAULT_MODEL,
+                receta=d,
+                on_saved=self.refrescar_todo,
+            ),
         )
 
     def _abrir_nueva_receta(self):
@@ -1524,6 +1703,13 @@ class OrganizadorApp(tk.Tk):
         self.lbl_detalle_presupuesto.config(
             text=f"Saldo solo comida: ${resumen['saldo_solo_comida']:,}  |  Saldo libre: ${resumen['saldo_libre']:,}  |  Pagos fijos pendientes: ${resumen['reserva_no_comida_pendiente']:,}"
         )
+        self.lbl_cupos_canal.config(
+            text=(
+                f"Restan {resumen['dias_restantes_mes']} días ({resumen['semanas_restantes']} sem.)  |  "
+                f"Cupo supermercado: ${resumen.get('cupo_super_semanal', 0):,}/sem  |  "
+                f"Feria/otros: ${resumen.get('cupo_no_super_semanal', 0):,}/sem"
+            )
+        )
         self.lbl_estructura_dieta.config(
             text=f"Horario: {cfg.get('ventana_ayuno', '')}  |  Comidas: {', '.join(c.capitalize() for c in cfg['comidas_activas'])}"
         )
@@ -1621,8 +1807,9 @@ class OrganizadorApp(tk.Tk):
 
         self._dibujar_grafico_comparativo()
 
-        self.txt_menu.config(state="normal")
-        self.txt_menu.delete("1.0", "end")
+        for i in self.tree_menu.get_children():
+            self.tree_menu.delete(i)
+        self._menu_items_cache = {}
         if ultimo_plan:
             plan = json.loads(ultimo_plan["plan_json"])
             compras = json.loads(ultimo_plan["compras_json"])
@@ -1675,42 +1862,71 @@ class OrganizadorApp(tk.Tk):
                     f"P:{plan.get('proteina_meta_g', 0)}g C:{plan.get('carbo_meta_g', 0)}g G:{plan.get('grasa_meta_g', 0)}g"
                 )
             zona_plan = f"  |  Temporada: {plan['zona']}" if plan.get("zona") else ""
-            self.txt_menu.insert(
-                "end",
-                f"Generado el {ultimo_plan['fecha_creacion']}  |  Presupuesto: ${ppto_plan:,}  |  "
-                f"Caja: ${costo_caja:,} ({estado_ppto}){zona_plan}{meta_txt}\n",
+            linea_cab = (
+                f"Plan del {ultimo_plan['fecha_creacion']}  |  Presupuesto: ${ppto_plan:,}  |  "
+                f"Caja: ${costo_caja:,} ({estado_ppto}){zona_plan}{meta_txt}"
             )
-            for aj in plan.get("ajustes_automaticos", []):
-                self.txt_menu.insert("end", f"  ! {aj}\n")
-            self.txt_menu.insert("end", "=" * 88 + "\n\n")
-
-            for d in plan.get("dias", []):
-                if "comidas" not in d:
-                    self.txt_menu.insert("end", f"{d.get('dia', '').upper()}: {d.get('plato', '')}\n\n")
-                    continue
-                fac = d.get("factor_porcion", 1.0)
-                fac_txt = f"  [Porción x{fac}]" if fac != 1.0 else ""
-                macros_d = f"P:{d.get('proteina_total_g', 0)}g"
-                if "carbo_total_g" in d:
-                    macros_d += f" C:{d.get('carbo_total_g', 0)}g G:{d.get('grasa_total_g', 0)}g"
-                self.txt_menu.insert(
-                    "end",
-                    f"{d.get('dia', '').upper()}  —  Total día: {d.get('kcal_total', 0)} kcal | {macros_d}{fac_txt}\n",
-                )
-                for tipo_c, rec in d["comidas"].items():
-                    tag = " [Baja energía <15m]" if rec.get("energia") == "baja" else ""
-                    ings = ", ".join(f"{i['ingrediente']} ({i['cantidad']} {i['unidad']})" for i in rec.get("ingredientes", []))
-                    self.txt_menu.insert(
-                        "end",
-                        f"  • [{tipo_c.upper()}] {rec['nombre']}{tag} "
-                        f"({rec['kcal']} kcal | P:{rec['proteina_g']}g C:{rec.get('carbo_g', 0)}g G:{rec.get('grasa_g', 0)}g)\n",
+            self.lbl_resumen_plan.config(text=linea_cab)
+            self.lbl_ultimo_plan_info.config(
+                text=f"Último plan: {ultimo_plan['fecha_creacion']}  |  Caja: ${costo_caja:,} vs ${ppto_plan:,} ({estado_ppto})"
+            )
+            if not self._generando_ia:
+                diag = [
+                    f"ÚLTIMO PLAN GENERADO ({ultimo_plan['fecha_creacion']})",
+                    f"  • Presupuesto asignado : ${ppto_plan:,} {zona['moneda']}",
+                    f"  • Desembolso en caja   : ${costo_caja:,} {zona['moneda']}  [{estado_ppto}]",
+                    f"  • Costo proporcional   : ${costo_prop:,} {zona['moneda']}",
+                    f"  • Ahorro por despensa  : ${plan.get('ahorro_despensa_semanal', compras.get('ahorro_despensa_total', 0)):,} {zona['moneda']}",
+                    f"  • Ítems a comprar      : {len(compras.get('items', []))} (sin precio: {sin_p})",
+                ]
+                if dual_c:
+                    diag.append(
+                        f"  • Comparación canal    : Más barato ${dual_c['costo_barato']:,}  |  "
+                        f"Todo en super ${dual_c['costo_super']:,} (+${dual_c['diferencia']:,})  |  Modo: {dual_c.get('modo_elegido', 'barato')}"
                     )
-                    self.txt_menu.insert("end", f"      Ingredientes: {ings}\n")
-                    self.txt_menu.insert("end", f"      Preparación: {rec['pasos']}\n")
-                self.txt_menu.insert("end", "\n")
+                if plan.get("ajustes_automaticos"):
+                    diag.append("")
+                    diag.append("AJUSTES Y ALERTAS DEL OPTIMIZADOR:")
+                    for aj in plan.get("ajustes_automaticos", []):
+                        diag.append(f"  ! {aj}")
+                self.txt_log_gen.config(state="normal")
+                self.txt_log_gen.delete("1.0", "end")
+                self.txt_log_gen.insert("1.0", "\n".join(diag))
+                self.txt_log_gen.config(state="disabled")
+
+            primer_iid = None
+            for d_idx, d in enumerate(plan.get("dias", [])):
+                if "comidas" not in d:
+                    continue
+                for tipo_c, rec in d["comidas"].items():
+                    iid = f"{d_idx}:{tipo_c}"
+                    self._menu_items_cache[iid] = (d, tipo_c, rec)
+                    self.tree_menu.insert(
+                        "", "end", iid=iid,
+                        values=(
+                            d.get("dia", ""),
+                            tipo_c.capitalize(),
+                            rec.get("nombre", ""),
+                            rec.get("kcal", 0),
+                            rec.get("proteina_g", 0),
+                        ),
+                    )
+                    if primer_iid is None:
+                        primer_iid = iid
+            if primer_iid:
+                self.tree_menu.selection_set(primer_iid)
+            self._mostrar_detalle_menu()
         else:
-            self.txt_menu.insert("end", "Aún no hay ningún plan generado. Aprieta 'Generar Semana desde Recetario' arriba.")
-        self.txt_menu.config(state="disabled")
+            self.lbl_resumen_plan.config(
+                text="Aún no hay ningún plan generado. Ve a la pestaña 'Generación y Resumen' para crear uno."
+            )
+            self.lbl_ultimo_plan_info.config(text="Último plan: ninguno generado aún.")
+            if not self._generando_ia:
+                self.txt_log_gen.config(state="normal")
+                self.txt_log_gen.delete("1.0", "end")
+                self.txt_log_gen.insert("1.0", "Aún no hay ningún plan generado.\nAprieta 'Generar Semana desde Recetario' arriba para iniciar.")
+                self.txt_log_gen.config(state="disabled")
+            self._mostrar_detalle_menu()
 
         # Economía v2: actualiza libro, abonos, gráficos, auditor y cierres
         try:
@@ -1724,6 +1940,147 @@ class OrganizadorApp(tk.Tk):
             except Exception as e:
                 print(f"Aviso: falló un refresco de mod: {e}")
 
+
+
+class RecetaViewerDialog(tk.Toplevel):
+    """Ventana cómoda y redimensionable para leer ingredientes y pasos detallados de una receta."""
+
+    def __init__(self, parent, receta: dict, on_edit=None):
+        super().__init__(parent)
+        self.parent = parent
+        self.receta = receta
+        self.on_edit = on_edit
+
+        self.title(f"Receta — {receta.get('nombre', '')}")
+        self.geometry("880x620")
+        self.minsize(680, 460)
+        self.configure(bg="#121212")
+        self.transient(parent)
+        self._construir_ui()
+        self.bind("<Escape>", lambda _e: self.destroy())
+        self.update_idletasks()
+        self.lift()
+        try:
+            self.wait_visibility()
+            self.grab_set()
+        except tk.TclError:
+            pass
+        self.focus_set()
+
+    def _construir_ui(self):
+        r = self.receta
+
+        # Cabecera: título + badges de metadatos y macros
+        f_top = ttk.LabelFrame(self, text="Ficha de Receta", padding=12)
+        f_top.pack(fill="x", padx=12, pady=(12, 6))
+
+        ttk.Label(
+            f_top,
+            text=r.get("nombre", ""),
+            font=("Sans", 13, "bold"),
+            foreground="#ffffff",
+            wraplength=820,
+            justify="left",
+        ).pack(anchor="w")
+
+        temp_txt = f"  |  Temporada: {r['temporada']}" if r.get("temporada") else ""
+        ene_txt = "Baja (<15 min)" if r.get("energia") == "baja" else "Normal"
+        ttk.Label(
+            f_top,
+            text=f"Comida: {str(r.get('tipo_comida', '')).capitalize()}  |  Energía: {ene_txt}{temp_txt}",
+            foreground="#93c5fd",
+            font=("Sans", 10),
+        ).pack(anchor="w", pady=(4, 2))
+
+        ttk.Label(
+            f_top,
+            text=(
+                f"Nutrición por porción:  {r.get('kcal', 0)} kcal   •   "
+                f"Prot: {r.get('proteina_g', 0)} g   •   "
+                f"Carb: {r.get('carbo_g', 0)} g   •   "
+                f"Grasa: {r.get('grasa_g', 0)} g"
+            ),
+            foreground="#fcd34d",
+            font=("Sans", 10, "bold"),
+        ).pack(anchor="w", pady=(2, 0))
+
+        # Cuerpo: Ingredientes (ancho fijo a la izquierda) | Paso a paso (resto a la derecha)
+        cuerpo = ttk.Frame(self)
+        cuerpo.pack(fill="both", expand=True, padx=12, pady=6)
+
+        f_ing = ttk.LabelFrame(
+            cuerpo,
+            text=f"Ingredientes ({len(r.get('ingredientes', []))})",
+            padding=8,
+            width=300,
+        )
+        f_ing.pack(side="left", fill="y", padx=(0, 8))
+        f_ing.pack_propagate(False)
+
+        f_pas = ttk.LabelFrame(cuerpo, text="Preparación Paso a Paso", padding=8)
+        f_pas.pack(side="left", fill="both", expand=True)
+
+        # Tabla con scroll para ingredientes
+        cont_i = ttk.Frame(f_ing, style="Card.TFrame")
+        cont_i.pack(fill="both", expand=True)
+        tree_i = ttk.Treeview(cont_i, columns=("ingrediente", "cantidad"), show="headings", selectmode="browse")
+        sc_i = ttk.Scrollbar(cont_i, orient="vertical", command=tree_i.yview)
+        tree_i.configure(yscrollcommand=sc_i.set)
+        tree_i.heading("ingrediente", text="Ingrediente")
+        tree_i.heading("cantidad", text="Cantidad")
+        tree_i.column("ingrediente", width=175, minwidth=120, anchor="w", stretch=True)
+        tree_i.column("cantidad", width=85, minwidth=75, anchor="e", stretch=False)
+        tree_i.pack(side="left", fill="both", expand=True)
+        sc_i.pack(side="right", fill="y")
+
+        for item in r.get("ingredientes", []):
+            cant = item.get("cantidad", "")
+            if isinstance(cant, float) and cant.is_integer():
+                cant = int(cant)
+            nom_i = str(item.get("ingrediente", ""))
+            cant_txt = f"{cant} {item.get('unidad', '')}".strip()
+            tree_i.insert("", "end", values=(nom_i, cant_txt))
+
+        # Visor con scroll y formato cómodo para pasos
+        txt_pasos = scrolledtext.ScrolledText(
+            f_pas,
+            wrap="word",
+            bg="#181818",
+            fg="#e5e5e5",
+            font=("Sans", 10),
+            borderwidth=0,
+            padx=12,
+            pady=10,
+            spacing1=4,
+            spacing2=2,
+            spacing3=8,
+        )
+        txt_pasos.pack(fill="both", expand=True)
+        txt_pasos.tag_configure("num_paso", foreground="#93c5fd", font=("Sans", 10, "bold"))
+        txt_pasos.tag_configure("texto_paso", foreground="#e5e5e5", font=("Sans", 10))
+        txt_pasos.tag_configure("vacio", foreground="#9ca3af", font=("Sans", 10, "italic"))
+
+        pasos = OrganizadorApp._parsear_pasos(r.get("pasos", ""))
+        if pasos:
+            for idx, paso in enumerate(pasos, start=1):
+                txt_pasos.insert("end", f"{idx}. ", "num_paso")
+                txt_pasos.insert("end", f"{paso}\n", "texto_paso")
+        else:
+            txt_pasos.insert("end", "(Esta receta aún no tiene pasos detallados.)", "vacio")
+        txt_pasos.config(state="disabled")
+
+        # Barra inferior
+        bar = ttk.Frame(self)
+        bar.pack(fill="x", padx=12, pady=(4, 12))
+        if self.on_edit:
+            ttk.Button(bar, text="Editar esta receta", command=self._editar).pack(side="left")
+        ttk.Button(bar, text="Cerrar (Esc)", command=self.destroy).pack(side="right")
+
+    def _editar(self):
+        cb = self.on_edit
+        self.destroy()
+        if cb:
+            cb()
 
 
 class RecetaDialog(tk.Toplevel):
@@ -1847,10 +2204,10 @@ class RecetaDialog(tk.Toplevel):
         self.lbl_macros_info.pack(anchor="w", pady=(4, 0))
 
         # 5. Pasos
-        f_pas = ttk.LabelFrame(self, text="Preparación (pasos breves)", padding=8)
+        f_pas = ttk.LabelFrame(self, text="Preparación (un paso por línea)", padding=8)
         f_pas.pack(fill="x", padx=10, pady=4)
-        self.txt_pasos = tk.Text(
-            f_pas, height=2, wrap="word", bg="#262626", fg="#ffffff",
+        self.txt_pasos = scrolledtext.ScrolledText(
+            f_pas, height=6, wrap="word", bg="#262626", fg="#ffffff",
             insertbackground="#ffffff", font=("Sans", 10), borderwidth=0, padx=6, pady=4
         )
         self.txt_pasos.pack(fill="x")

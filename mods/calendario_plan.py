@@ -121,7 +121,7 @@ def calendario(hoy: date | None = None, db_path: Path = db.DB_PATH) -> dict | No
             total += 1
             listas += 1 if hecha else 0
             comidas.append({"tipo": tipo, "nombre": rec.get("nombre", ""), "kcal": rec.get("kcal", 0),
-                            "ingredientes": rec.get("ingredientes", []), "estado": estado,
+                            "ingredientes": rec.get("ingredientes", []), "pasos": rec.get("pasos", ""), "estado": estado,
                             "descontado": json.loads(hechas[(idx, tipo)]["descontado_json"]) if hecha else None})
         dias.append({"idx": idx, "fecha": fecha, "dia_semana": DIAS_ES[fecha.weekday()], "comidas": comidas})
     return {"ejecucion": ej, "dias": dias, "total": total, "hechas": listas,
@@ -397,6 +397,12 @@ class PanelCalendario:
                 "Ingredientes:",
             ]
             lin += [f"  • {i['ingrediente']}: {i['cantidad']} {i['unidad']}" for i in com["ingredientes"]]
+            pasos_raw = str(com.get("pasos") or "").strip()
+            if pasos_raw:
+                lin += ["", "Preparación:"]
+                partes = pasos_raw.splitlines() if "\n" in pasos_raw else [p.strip() for p in pasos_raw.split(". ") if p.strip()]
+                for idx_p, paso in enumerate(partes, start=1):
+                    lin.append(f"  {idx_p}. {paso}")
             if com["descontado"] is not None:
                 lin += ["", "Descontado de la despensa:"]
                 if com["descontado"]:
