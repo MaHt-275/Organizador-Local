@@ -3,6 +3,8 @@ import json
 import os
 import re
 import socket
+from functools import lru_cache
+import time
 import threading
 import urllib.error
 import urllib.parse
@@ -93,6 +95,7 @@ NUTRICION_LOCAL_100G = [
 ]
 
 
+@lru_cache(maxsize=4096)
 def _norm_texto(s: str) -> str:
     txt = unicodedata.normalize("NFKD", str(s or ""))
     return "".join(c for c in txt if not unicodedata.combining(c)).lower().strip()
@@ -741,7 +744,8 @@ def filtrar_recetas_candidatas(
         candidatas[tipo].sort(
             key=lambda x: (
                 x["sin_precio_count"] > 0,
-                x["costo_proporcional_clp"] + (x["sin_precio_count"] * PENALIZACION_SIN_PRECIO_OPT) - x["ahorro_despensa_clp"],
+                x["costo_caja_clp"] + (x["sin_precio_count"] * PENALIZACION_SIN_PRECIO_OPT) - x["ahorro_despensa_clp"],
+                x["costo_proporcional_clp"],
                 -x["proteina_g"],
             )
         )
@@ -801,7 +805,8 @@ def seleccionar_top_k_para_ia(
             lista,
             key=lambda x: (
                 x["sin_precio_count"] > 0,
-                x["costo_proporcional_clp"] + x["sin_precio_count"] * PENALIZACION_SIN_PRECIO_OPT,
+                x["costo_caja_clp"] + x["sin_precio_count"] * PENALIZACION_SIN_PRECIO_OPT - x.get("ahorro_despensa_clp", 0),
+                x["costo_proporcional_clp"],
             ),
         )
         _agregar(por_costo, 4)
@@ -846,6 +851,7 @@ def _es_item_discreto(ingrediente: str, unidad: str) -> bool:
     return unidad.strip() == "unidad" and db.normalizar_ingrediente(ingrediente) in INGREDIENTES_DISCRETOS
 
 
+@lru_cache(maxsize=8192)
 def _estimar_kcal_ingrediente(ingrediente: str, cantidad: float, unidad: str) -> float:
     """Estima peso energético relativo de un ingrediente para repartir el escalado entre discretos y continuos."""
     ing_n = db.normalizar_ingrediente(ingrediente)
@@ -895,6 +901,7 @@ def _evaluar_semana(
     stock_map: dict[str, dict] | None = None,
     precios_map: dict[str, dict] | None = None,
     canales_map: dict[str, dict[str, dict]] | None = None,
+    _ctx_condiciones: dict | None = None,
 ) -> tuple[list[dict], dict]:
     """
     Aplica escalado inteligente de porciones a los 7 días y calcula costos en memoria.
@@ -1015,33 +1022,129 @@ def _evaluar_semana(
         {"ingrediente": n, "cantidad": c, "unidad": u}
         for (n, u), c in acumulado_ing.items()
     ]
-    # Compra en dos escenarios: precio más barato (base del plan) y priorizando supermercado
-    dual = db.calcular_compra_dual(
-        requeridos,
-        db_path=db_path,
-        stock_map=stock_map,
-        precios_map=precios_map,
-        canales_map=canales_map,
+    kw = dict(db_path=db_path, stock_map=stock_map, precios_map=precios_map, canales_map=canales_map)
+    barato = db.calcular_faltante_y_costo(requeridos, preferir_canal=None, **kw)
+    en_super = db.calcular_faltante_y_costo(requeridos, preferir_canal="supermercado", **kw)
+
+    if _ctx_condiciones is not None:
+        asig_bar = _asignar_con_ctx(barato.get("costo_super_caja", 0), barato.get("costo_no_super_caja", 0), _ctx_condiciones)
+        asig_sup = _asignar_con_ctx(en_super.get("costo_super_caja", 0), en_super.get("costo_no_super_caja", 0), _ctx_condiciones)
+    else:
+        asig_bar = db.asignar_presupuesto_por_condiciones(
+            barato.get("costo_super_caja", 0), barato.get("costo_no_super_caja", 0), db_path=db_path
+        )
+        asig_sup = db.asignar_presupuesto_por_condiciones(
+            en_super.get("costo_super_caja", 0), en_super.get("costo_no_super_caja", 0), db_path=db_path
+        )
+
+    usar_super = (
+        asig_bar["deficit_total"] > 0
+        and asig_sup["deficit_total"] < asig_bar["deficit_total"]
     )
-    compras = dual["activo"]
-    items_super = {it["ingrediente"]: it for it in dual["supermercado"]["items"]}
+    compras = en_super if usar_super else barato
+    asig_cond = asig_sup if usar_super else asig_bar
+
+    items_super = {it["ingrediente"]: it for it in en_super["items"]}
     for it in compras["items"]:
         alt = items_super.get(it["ingrediente"])
-        it["costo_super"] = alt.get("costo_caja") if alt else None  # costo del mismo ítem en supermercado
+        it["costo_super"] = alt.get("costo_caja") if alt else None
         it["canal_super"] = alt.get("canal") if alt else None
     compras["dual"] = {
-        "costo_barato": dual["barato"]["costo_caja_total"],
-        "costo_super": dual["supermercado"]["costo_caja_total"],
-        "diferencia": dual["diferencia"],
-        "modo_elegido": dual.get("modo_elegido", "barato"),
-        "items_sin_super": dual["supermercado"].get("items_sin_super", 0),
+        "costo_barato": barato["costo_caja_total"],
+        "costo_super": en_super["costo_caja_total"],
+        "diferencia": en_super["costo_caja_total"] - barato["costo_caja_total"],
+        "modo_elegido": "supermercado" if usar_super else "barato",
+        "items_sin_super": en_super.get("items_sin_super", 0),
     }
-    asig_cond = dual["asignacion"]
     compras["deficit_canal"] = asig_cond["deficit_total"]
     compras["deficit_super"] = asig_cond["deficit_super"]
     compras["deficit_no_super"] = asig_cond["deficit_no_super"]
     compras["cumple_condiciones_canal"] = asig_cond["cumple_condiciones_canal"]
     return dias_out, compras
+
+
+def _construir_ctx_condiciones(db_path: Path, hoy=None) -> dict:
+    """Precalcula en memoria el estado de cuentas, compromisos y condiciones para evitar I/O repetido en bucles."""
+    import calendar
+    from datetime import date as _date
+
+    hoy = hoy or _date.today()
+    dias_mes = calendar.monthrange(hoy.year, hoy.month)[1]
+    dias_restantes = max(1, dias_mes - hoy.day + 1)
+    semanas_restantes = max(1.0, dias_restantes / 7.0)
+
+    compromisos = db.obtener_estado_compromisos(hoy, db_path)
+    reserva_pendiente = sum(c["pendiente_mes"] for c in compromisos)
+
+    with db.get_connection(db_path) as conn:
+        cuentas = conn.execute("SELECT id, nombre, tipo, saldo FROM cuentas ORDER BY id").fetchall()
+
+    saldo_libre_total = 0
+    reglas_cuentas = []
+    for cta in cuentas:
+        nombre_c = str(cta["nombre"])
+        tipo_c = str(cta["tipo"])
+        saldo_c = int(cta["saldo"])
+        regla = db.obtener_condicion_cuenta(nombre_c, tipo_c)
+        cats_perm = regla.get("categorias_permitidas") or []
+        canales_perm = regla.get("canales_permitidos") or ["todos"]
+        if not cats_perm:
+            saldo_libre_total += saldo_c
+        reglas_cuentas.append((nombre_c, tipo_c, saldo_c, regla, cats_perm, canales_perm))
+
+    factor_libre = max(0.0, (saldo_libre_total - reserva_pendiente) / saldo_libre_total) if saldo_libre_total > 0 else 0.0
+
+    cupo_super_sem = 0
+    cupo_no_super_sem = 0
+    cupo_total_sem = 0
+    for _nombre_c, _tipo_c, saldo_c, _regla, cats_perm, canales_perm in reglas_cuentas:
+        if cats_perm and "comida" not in cats_perm:
+            continue
+        saldo_util = int(saldo_c * factor_libre) if not cats_perm else saldo_c
+        cupo_sem = int(saldo_util // semanas_restantes)
+        cupo_total_sem += cupo_sem
+        if "todos" in canales_perm:
+            cupo_no_super_sem += cupo_sem
+            cupo_super_sem += cupo_sem
+        else:
+            if "supermercado" in canales_perm:
+                cupo_super_sem += cupo_sem
+            if any(k in canales_perm for k in ("feria", "carniceria", "panaderia", "granel")):
+                cupo_no_super_sem += cupo_sem
+
+    return {
+        "cupo_super_sem": cupo_super_sem,
+        "cupo_no_super_sem": cupo_no_super_sem,
+        "cupo_total_sem": cupo_total_sem,
+    }
+
+
+def _asignar_con_ctx(costo_super_caja: int, costo_no_super_caja: int, ctx: dict) -> dict:
+    rem_super_cap = ctx["cupo_super_sem"]
+    rem_no_super_cap = ctx["cupo_no_super_sem"]
+    rem_total_cap = ctx["cupo_total_sem"]
+
+    cubierto_super = min(int(costo_super_caja), rem_super_cap)
+    deficit_super = max(0, int(costo_super_caja) - cubierto_super)
+    rem_total_cap = max(0, rem_total_cap - cubierto_super)
+    usado_compartido_super = max(0, cubierto_super - max(0, ctx["cupo_super_sem"] - ctx["cupo_no_super_sem"]))
+    rem_no_super_cap = max(0, rem_no_super_cap - usado_compartido_super)
+
+    cubierto_no_super = min(int(costo_no_super_caja), rem_no_super_cap, rem_total_cap)
+    deficit_no_super = max(0, int(costo_no_super_caja) - cubierto_no_super)
+    deficit_total = deficit_super + deficit_no_super
+
+    return {
+        "presupuesto_semanal_comida": ctx["cupo_total_sem"],
+        "cupo_super_semanal": ctx["cupo_super_sem"],
+        "cupo_no_super_semanal": ctx["cupo_no_super_sem"],
+        "costo_super_caja": int(costo_super_caja),
+        "costo_no_super_caja": int(costo_no_super_caja),
+        "deficit_super": deficit_super,
+        "deficit_no_super": deficit_no_super,
+        "deficit_total": deficit_total,
+        "cumple_condiciones_canal": (deficit_total == 0),
+    }
 
 
 def _repite_comida_vecina(dias_recetas: list[dict], idx: int, tipo: str, rec_id: int) -> bool:
@@ -1135,6 +1238,36 @@ def _es_cambio_valido_estructura(
     return True
 
 
+MAX_EVALS_OPTIMIZADOR = 800
+MAX_SEGUNDOS_OPTIMIZADOR = 12.0
+TOLERANCIA_PRESUPUESTO_PCT = 0.45  # Margen relativo máximo (+45%) sobre el presupuesto semanal calculado
+
+
+def _podar_candidatas_opt(candidatas: dict[str, list[dict]], comidas_activas: list[str], tope: int = 24) -> dict[str, list[dict]]:
+    """Recorta candidatas por comida priorizando desembolso real en caja y aprovechamiento de despensa."""
+    podadas: dict[str, list[dict]] = {}
+    for tipo in comidas_activas:
+        lista = candidatas.get(tipo, [])
+        if len(lista) <= tope:
+            podadas[tipo] = list(lista)
+            continue
+        elegidas: list[dict] = []
+        vistos: set[int] = set()
+        for sub in (
+            sorted(lista, key=lambda x: (x["sin_precio_count"] > 0, x["costo_caja_clp"] - x.get("ahorro_despensa_clp", 0), x["costo_proporcional_clp"]))[:10],
+            sorted([r for r in lista if r.get("es_legumbre")], key=lambda x: (x["sin_precio_count"] > 0, x["costo_caja_clp"]))[:4],
+            sorted([r for r in lista if r.get("energia") == "baja"], key=lambda x: (x["sin_precio_count"] > 0, x["costo_caja_clp"]))[:4],
+            sorted(lista, key=lambda x: (x["sin_precio_count"] > 0, -x["proteina_g"], x["costo_caja_clp"]))[:4],
+            lista[:tope],
+        ):
+            for r in sub:
+                if r["id"] not in vistos and len(elegidas) < tope:
+                    elegidas.append(r)
+                    vistos.add(r["id"])
+        podadas[tipo] = elegidas
+    return podadas
+
+
 def optimizar_semana_post_ia(
     dias_recetas: list[dict],
     comidas_activas: list[str],
@@ -1147,9 +1280,10 @@ def optimizar_semana_post_ia(
     canales_map: dict[str, dict[str, dict]] | None = None,
     min_legumbres: int = 2,
     min_baja_energia: int = 3,
+    cancel_event=None,
 ) -> tuple[list[dict], dict, list[str]]:
     """
-    Capa determinista en Python posterior a Ollama (100% en memoria):
+    Capa determinista en Python posterior a Ollama (100% en memoria, con presupuestos de tiempo/evaluaciones):
     1) Reparación estructural: elimina repeticiones excesivas/consecutivas y asegura legumbres y baja energía.
     2) Ajuste presupuestario y de canal duro: reduce desembolso y respeta restricciones por cuenta (ej. BAES).
     3) Refuerzo proteico (post-presupuesto): sube proteína en días bajos sin romper presupuesto ni canal.
@@ -1163,10 +1297,28 @@ def optimizar_semana_post_ia(
         if canales_map is None:
             canales_map = ch_db
 
+    ctx_cond = _construir_ctx_condiciones(db_path)
+    cands_opt = _podar_candidatas_opt(candidatas, comidas_activas, tope=24)
+
+    t_inicio = time.monotonic()
+    evals = 0
+
+    def _eval(d_rec):
+        nonlocal evals
+        if cancel_event is not None and cancel_event.is_set():
+            raise CanceladoError("Generación abortada por el usuario.")
+        evals += 1
+        return _evaluar_semana(
+            d_rec, comidas_activas, req_nut, db_path,
+            stock_map=stock_map, precios_map=precios_map, canales_map=canales_map,
+            _ctx_condiciones=ctx_cond,
+        )
+
+    def _sin_presupuesto_opt() -> bool:
+        return evals >= MAX_EVALS_OPTIMIZADOR or (time.monotonic() - t_inicio) >= MAX_SEGUNDOS_OPTIMIZADOR
+
     ajustes = []
-    dias_out, compras = _evaluar_semana(
-        dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map, canales_map=canales_map
-    )
+    dias_out, compras = _eval(dias_recetas)
 
     hay_legumbres = any(r["es_legumbre"] for t in comidas_activas for r in candidatas.get(t, []))
     meta_leg = min_legumbres if hay_legumbres else 0
@@ -1177,8 +1329,12 @@ def optimizar_semana_post_ia(
     reparaciones_est = 0
 
     for tipo in comidas_activas:
+        if _sin_presupuesto_opt():
+            break
         max_rep = _max_rep_permitido(tipo, len(candidatas.get(tipo, [])))
         for idx in range(7):
+            if _sin_presupuesto_opt():
+                break
             rec_act = dias_recetas[idx][tipo]
             choca_vecino = _repite_comida_vecina(dias_recetas, idx, tipo, rec_act["id"])
             excede_rep = _conteo_repeticiones(dias_recetas, tipo, rec_act["id"]) > max_rep
@@ -1187,7 +1343,9 @@ def optimizar_semana_post_ia(
 
             mejor_cand = None
             mejor_score = None
-            for cand in candidatas[tipo]:
+            for cand in cands_opt[tipo]:
+                if _sin_presupuesto_opt():
+                    break
                 if cand["id"] == rec_act["id"]:
                     continue
                 if _repite_comida_vecina(dias_recetas, idx, tipo, cand["id"]):
@@ -1195,9 +1353,7 @@ def optimizar_semana_post_ia(
                 if _conteo_repeticiones(dias_recetas, tipo, cand["id"], ignorar_idxs={idx}) + 1 > max_rep:
                     continue
                 dias_recetas[idx][tipo] = cand
-                d_try, c_try = _evaluar_semana(
-                    dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map, canales_map=canales_map
-                )
+                _d_try, c_try = _eval(dias_recetas)
                 dias_recetas[idx][tipo] = rec_act
                 score = (
                     _costo_efectivo_opt(c_try),
@@ -1213,9 +1369,9 @@ def optimizar_semana_post_ia(
                 dias_recetas[idx][tipo] = mejor_cand
                 reparaciones_est += 1
 
-    if meta_leg > 0:
+    if meta_leg > 0 and not _sin_presupuesto_opt():
         for _ in range(meta_leg):
-            if _contar_dias_legumbres(dias_recetas, comidas_activas) >= meta_leg:
+            if _contar_dias_legumbres(dias_recetas, comidas_activas) >= meta_leg or _sin_presupuesto_opt():
                 break
             mejor_sw = None
             mejor_score = None
@@ -1223,19 +1379,19 @@ def optimizar_semana_post_ia(
                 if any(dias_recetas[idx][t]["es_legumbre"] for t in comidas_activas):
                     continue
                 for tipo in comidas_activas:
-                    leg_cands = [c for c in candidatas[tipo] if c["es_legumbre"]]
+                    leg_cands = [c for c in cands_opt[tipo] if c["es_legumbre"]]
                     if not leg_cands:
                         continue
                     rec_act = dias_recetas[idx][tipo]
                     for cand in leg_cands:
+                        if _sin_presupuesto_opt():
+                            break
                         if not _es_cambio_valido_estructura(
                             dias_recetas, [idx], tipo, cand, comidas_activas, candidatas, 0, meta_baja
                         ):
                             continue
                         dias_recetas[idx][tipo] = cand
-                        d_try, c_try = _evaluar_semana(
-                            dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map, canales_map=canales_map
-                        )
+                        d_try, c_try = _eval(dias_recetas)
                         dias_recetas[idx][tipo] = rec_act
                         score = (_costo_efectivo_opt(c_try), c_try["costo_proporcional_total"], -d_try[idx]["proteina_total_g"])
                         if mejor_score is None or score < mejor_score:
@@ -1247,9 +1403,9 @@ def optimizar_semana_post_ia(
             dias_recetas[i_s][t_s] = c_s
             reparaciones_est += 1
 
-    if meta_baja > 0:
+    if meta_baja > 0 and not _sin_presupuesto_opt():
         for _ in range(meta_baja):
-            if _contar_baja_energia(dias_recetas, comidas_activas) >= meta_baja:
+            if _contar_baja_energia(dias_recetas, comidas_activas) >= meta_baja or _sin_presupuesto_opt():
                 break
             mejor_sw = None
             mejor_score = None
@@ -1257,19 +1413,19 @@ def optimizar_semana_post_ia(
                 for tipo in comidas_activas:
                     if dias_recetas[idx][tipo]["energia"] == "baja":
                         continue
-                    baja_cands = [c for c in candidatas[tipo] if c["energia"] == "baja"]
+                    baja_cands = [c for c in cands_opt[tipo] if c["energia"] == "baja"]
                     if not baja_cands:
                         continue
                     rec_act = dias_recetas[idx][tipo]
                     for cand in baja_cands:
+                        if _sin_presupuesto_opt():
+                            break
                         if not _es_cambio_valido_estructura(
                             dias_recetas, [idx], tipo, cand, comidas_activas, candidatas, meta_leg, 0
                         ):
                             continue
                         dias_recetas[idx][tipo] = cand
-                        d_try, c_try = _evaluar_semana(
-                            dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map, canales_map=canales_map
-                        )
+                        d_try, c_try = _eval(dias_recetas)
                         dias_recetas[idx][tipo] = rec_act
                         score = (_costo_efectivo_opt(c_try), c_try["costo_proporcional_total"], -d_try[idx]["proteina_total_g"])
                         if mejor_score is None or score < mejor_score:
@@ -1282,29 +1438,102 @@ def optimizar_semana_post_ia(
             reparaciones_est += 1
 
     if reparaciones_est > 0:
-        dias_out, compras = _evaluar_semana(
-            dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map, canales_map=canales_map
-        )
+        dias_out, compras = _eval(dias_recetas)
         ajustes.append(f"Equilibrio estructural: {reparaciones_est} ajuste(s) para asegurar variedad, legumbres y comidas rápidas.")
 
-    # PASO 2: Ajuste presupuestario duro
-    if (presupuesto > 0 and compras["costo_caja_total"] > presupuesto) or compras.get("deficit_canal", 0) > 0:
+    # PASO 2: Ajuste presupuestario con tolerancia porcentual relativa (+45%) sobre el presupuesto calculado
+    techo_tolerancia = int(round(presupuesto * (1.0 + TOLERANCIA_PRESUPUESTO_PCT))) if presupuesto > 0 else 0
+    if ((techo_tolerancia > 0 and compras["costo_caja_total"] > techo_tolerancia) or compras.get("deficit_canal", 0) > 0) and not _sin_presupuesto_opt():
         costo_antes_recorte = compras["costo_caja_total"]
         swaps_ppto = 0
 
-        for _ in range(30):
+        cands_baratas = {
+            t: sorted(
+                cands_opt[t],
+                key=lambda x: (
+                    x["sin_precio_count"] > 0,
+                    x["costo_caja_clp"] - x.get("ahorro_despensa_clp", 0),
+                    x["costo_proporcional_clp"],
+                ),
+            )[:8]
+            for t in comidas_activas
+        }
+
+        def _receta_usa_ing(rec: dict, ing_canon: str) -> bool:
+            return any(
+                db.normalizar_ingrediente(it["ingrediente"], canonico=True) == ing_canon
+                for it in rec.get("ingredientes", [])
+            )
+
+        for _ in range(25):
+            if _sin_presupuesto_opt():
+                break
             costo_actual = compras["costo_caja_total"]
             eff_actual = _costo_efectivo_opt(compras)
-            if (presupuesto <= 0 or costo_actual <= presupuesto) and compras.get("deficit_canal", 0) <= 0:
+            if (techo_tolerancia <= 0 or costo_actual <= techo_tolerancia) and compras.get("deficit_canal", 0) <= 0:
                 break
+
+            # Paso 2A: Intentar eliminar en bloque los ingredientes más caros en caja (o sin precio)
+            # que obligan a comprar envases enteros compartidos entre varias recetas.
+            items_caros = sorted(
+                compras.get("items", []),
+                key=lambda it: (it.get("costo_caja") is None, int(it.get("costo_caja") or 0)),
+                reverse=True,
+            )[:5]
+            eliminado_ing = False
+            for it_caro in items_caros:
+                if _sin_presupuesto_opt():
+                    break
+                ing_c = db.normalizar_ingrediente(it_caro["ingrediente"], canonico=True)
+                slots_con_ing = [
+                    (i_d, t_c)
+                    for i_d in range(7)
+                    for t_c in comidas_activas
+                    if _receta_usa_ing(dias_recetas[i_d][t_c], ing_c)
+                ]
+                if not slots_con_ing or len(slots_con_ing) > 10:
+                    continue
+                respaldo_slots = [(i_d, t_c, dias_recetas[i_d][t_c]) for i_d, t_c in slots_con_ing]
+                ok_todos = True
+                for i_d, t_c in slots_con_ing:
+                    reemplazo = None
+                    for cand in cands_baratas[t_c]:
+                        if _receta_usa_ing(cand, ing_c):
+                            continue
+                        if _es_cambio_valido_estructura(
+                            dias_recetas, [i_d], t_c, cand, comidas_activas, candidatas, meta_leg, meta_baja
+                        ):
+                            reemplazo = cand
+                            break
+                    if reemplazo is None:
+                        ok_todos = False
+                        break
+                    dias_recetas[i_d][t_c] = reemplazo
+
+                if ok_todos:
+                    d_try, c_try = _eval(dias_recetas)
+                    if _costo_efectivo_opt(c_try) < eff_actual and (c_try["costo_caja_total"] <= costo_actual or it_caro.get("costo_caja") is None):
+                        dias_out, compras = d_try, c_try
+                        swaps_ppto += len(slots_con_ing)
+                        eliminado_ing = True
+                        break
+                for i_d, t_c, r_orig in respaldo_slots:
+                    dias_recetas[i_d][t_c] = r_orig
+
+            if eliminado_ing:
+                continue
 
             mejor_accion = None
             mejor_score = None
 
             for idx in range(7):
+                if _sin_presupuesto_opt():
+                    break
                 for tipo in comidas_activas:
                     rec_actual = dias_recetas[idx][tipo]
-                    for cand in candidatas[tipo]:
+                    for cand in cands_baratas[tipo]:
+                        if _sin_presupuesto_opt():
+                            break
                         if cand["id"] == rec_actual["id"]:
                             continue
                         if not _es_cambio_valido_estructura(
@@ -1313,13 +1542,11 @@ def optimizar_semana_post_ia(
                             continue
 
                         dias_recetas[idx][tipo] = cand
-                        d_try, c_try = _evaluar_semana(
-                            dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map, canales_map=canales_map
-                        )
+                        d_try, c_try = _eval(dias_recetas)
                         dias_recetas[idx][tipo] = rec_actual
 
                         nuevo_eff = _costo_efectivo_opt(c_try)
-                        if nuevo_eff < eff_actual and c_try["costo_caja_total"] < costo_actual:
+                        if nuevo_eff < eff_actual and c_try["costo_caja_total"] <= costo_actual:
                             prot_sem = sum(x["proteina_total_g"] for x in d_try)
                             score = (
                                 nuevo_eff,
@@ -1333,6 +1560,8 @@ def optimizar_semana_post_ia(
                                 mejor_accion = ("uno", [idx], tipo, cand)
 
             for tipo in comidas_activas:
+                if _sin_presupuesto_opt():
+                    break
                 grupos: dict[int, list[int]] = {}
                 for idx in range(7):
                     rid = dias_recetas[idx][tipo]["id"]
@@ -1340,7 +1569,9 @@ def optimizar_semana_post_ia(
 
                 listas_indices = [idxs for idxs in grupos.values() if 2 <= len(idxs) <= MAX_REPETICIONES_SEMANA.get(tipo, 3)]
                 for indices in listas_indices:
-                    for cand in candidatas[tipo]:
+                    for cand in cands_baratas[tipo]:
+                        if _sin_presupuesto_opt():
+                            break
                         if not _es_cambio_valido_estructura(
                             dias_recetas, indices, tipo, cand, comidas_activas, candidatas, meta_leg, meta_baja
                         ):
@@ -1350,14 +1581,12 @@ def optimizar_semana_post_ia(
                             continue
                         for i in indices:
                             dias_recetas[i][tipo] = cand
-                        d_try, c_try = _evaluar_semana(
-                            dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map, canales_map=canales_map
-                        )
+                        d_try, c_try = _eval(dias_recetas)
                         for i, r_orig in zip(indices, respaldo):
                             dias_recetas[i][tipo] = r_orig
 
                         nuevo_eff = _costo_efectivo_opt(c_try)
-                        if nuevo_eff < eff_actual and c_try["costo_caja_total"] < costo_actual:
+                        if nuevo_eff < eff_actual and c_try["costo_caja_total"] <= costo_actual:
                             prot_sem = sum(x["proteina_total_g"] for x in d_try)
                             score = (
                                 nuevo_eff,
@@ -1376,9 +1605,7 @@ def optimizar_semana_post_ia(
             _modo, idxs_s, tipo_s, cand_s = mejor_accion
             for i in idxs_s:
                 dias_recetas[i][tipo_s] = cand_s
-            dias_out, compras = _evaluar_semana(
-                dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map, canales_map=canales_map
-            )
+            dias_out, compras = _eval(dias_recetas)
             swaps_ppto += len(idxs_s)
 
         if swaps_ppto > 0:
@@ -1386,10 +1613,17 @@ def optimizar_semana_post_ia(
                 f"Ajuste presupuestario duro: {swaps_ppto} cambio(s) de plato redujeron el desembolso en caja "
                 f"de ${costo_antes_recorte:,} a ${compras['costo_caja_total']:,} manteniendo variedad."
             )
-        if presupuesto > 0 and compras["costo_caja_total"] > presupuesto:
+        if techo_tolerancia > 0 and compras["costo_caja_total"] > techo_tolerancia:
+            pct_exc = int(round(((compras["costo_caja_total"] - presupuesto) / float(presupuesto)) * 100))
             ajustes.append(
-                f"ALERTA PRESUPUESTO: Incluso optimizando variedad y envases (${compras['costo_caja_total']:,} en caja) "
-                f"supera tu presupuesto semanal (${presupuesto:,}). Revisa precios cargados o aumenta presupuesto."
+                f"ALERTA PRESUPUESTO (+{pct_exc}%): Incluso optimizando variedad y envases (${compras['costo_caja_total']:,} en caja) "
+                f"supera el techo con tolerancia (+{int(TOLERANCIA_PRESUPUESTO_PCT * 100)}%: ${techo_tolerancia:,} sobre base ${presupuesto:,})."
+            )
+        elif presupuesto > 0 and compras["costo_caja_total"] > presupuesto:
+            pct_exc = int(round(((compras["costo_caja_total"] - presupuesto) / float(presupuesto)) * 100))
+            ajustes.append(
+                f"Presupuesto dentro de tolerancia (+{pct_exc}%): ${compras['costo_caja_total']:,} en caja "
+                f"(base ${presupuesto:,}, techo +{int(TOLERANCIA_PRESUPUESTO_PCT * 100)}%: ${techo_tolerancia:,})."
             )
         if compras.get("deficit_canal", 0) > 0:
             ajustes.append(
@@ -1398,10 +1632,12 @@ def optimizar_semana_post_ia(
             )
 
     # PASO 3: Refuerzo proteico (post-presupuesto)
-    if req_nut["objetivo"] in ("deficit", "volumen"):
+    if req_nut["objetivo"] in ("deficit", "volumen") and not _sin_presupuesto_opt():
         piso_prot = int(req_nut["proteina_objetivo_g"] * 0.85)
         swaps_prot = 0
         for idx in range(7):
+            if _sin_presupuesto_opt():
+                break
             if dias_out[idx]["proteina_total_g"] >= piso_prot:
                 continue
             mejor_cand = None
@@ -1409,11 +1645,13 @@ def optimizar_semana_post_ia(
             mejor_prot = dias_out[idx]["proteina_total_g"]
             costo_actual = compras["costo_caja_total"]
             sin_p_actual = compras["items_sin_precio"]
-            techo_ppto = presupuesto if (presupuesto > 0 and costo_actual <= presupuesto) else costo_actual
+            techo_ppto = techo_tolerancia if (techo_tolerancia > 0 and costo_actual <= techo_tolerancia) else costo_actual
 
             for tipo in comidas_activas:
                 rec_actual = dias_recetas[idx][tipo]
-                for cand in candidatas[tipo]:
+                for cand in cands_opt[tipo]:
+                    if _sin_presupuesto_opt():
+                        break
                     if cand["id"] == rec_actual["id"] or cand["proteina_g"] <= rec_actual["proteina_g"]:
                         continue
                     if not _es_cambio_valido_estructura(
@@ -1421,9 +1659,7 @@ def optimizar_semana_post_ia(
                     ):
                         continue
                     dias_recetas[idx][tipo] = cand
-                    d_try, c_try = _evaluar_semana(
-                        dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map
-                    )
+                    d_try, c_try = _eval(dias_recetas)
                     dias_recetas[idx][tipo] = rec_actual
 
                     cabe_ppto = (presupuesto <= 0) or (c_try["costo_caja_total"] <= techo_ppto)
@@ -1435,9 +1671,7 @@ def optimizar_semana_post_ia(
 
             if mejor_cand and mejor_tipo:
                 dias_recetas[idx][mejor_tipo] = mejor_cand
-                dias_out, compras = _evaluar_semana(
-                    dias_recetas, comidas_activas, req_nut, db_path, stock_map=stock_map, precios_map=precios_map
-                )
+                dias_out, compras = _eval(dias_recetas)
                 swaps_prot += 1
 
         if swaps_prot > 0:
@@ -1445,6 +1679,9 @@ def optimizar_semana_post_ia(
                 f"Refuerzo proteico ({req_nut['objetivo']}): {swaps_prot} plato(s) mejorado(s) dentro del presupuesto "
                 f"para acercar la meta de {req_nut['proteina_objetivo_g']}g/día."
             )
+
+    if _sin_presupuesto_opt():
+        ajustes.append(f"Optimización acotada ({evals} evaluaciones) para mantener tiempos de respuesta ágiles.")
 
     if compras.get("ahorro_despensa_total", 0) > 0:
         ajustes.append(
@@ -1542,6 +1779,7 @@ def generar_plan_con_ia(
                     "prot_g": r["proteina_g"],
                     "legumbre": r["es_legumbre"],
                     "ahorro_stock": r["ahorro_despensa_clp"],
+                    "costo_caja": r["costo_caja_clp"],
                     "costo_prop": r["costo_proporcional_clp"],
                     "sin_precio": r["sin_precio_count"],
                 }
@@ -1566,7 +1804,7 @@ Reglas obligatorias:
 1. NO inventes platos nuevos. Selecciona ÚNICAMENTE los 'id' del catálogo.
 2. Arma los 7 días (Lunes a Domingo), asignando un ID válido para cada comida ({', '.join(comidas_activas)}).
 3. Reutiliza ingredientes ('ings') entre platos de la semana y aprovecha los que tienen mayor 'ahorro_stock' para comprar menos ítems.
-4. Prefiere recetas con 'sin_precio': 0 y menor 'costo_prop', cuadrando proteína={req_nut['proteina_objetivo_g']}g/día.
+4. Prefiere recetas con 'sin_precio': 0 y menor 'costo_caja' (desembolso real en caja), cuadrando proteína={req_nut['proteina_objetivo_g']}g/día.
 5. Incluye al menos {min_legumbres} días con 'legumbre': true, al menos {min_baja_energia} platos de 'energia': 'baja', y no repitas almuerzo ni cena dos días seguidos.
 {reglas_mods}
 
@@ -1633,6 +1871,7 @@ Responde ÚNICAMENTE con un JSON válido:
         canales_map=canales_map,
         min_legumbres=min_legumbres,
         min_baja_energia=min_baja_energia,
+        cancel_event=cancel_event,
     )
 
     plan_final = {
@@ -1645,11 +1884,13 @@ Responde ÚNICAMENTE con un JSON válido:
         "grasa_meta_g": req_nut["grasa_objetivo_g"],
         "zona": f"{ubicacion} ({zona['epoca_resuelta']})",
         "presupuesto_semanal": presupuesto,
+        "presupuesto_techo_tolerancia": int(round(presupuesto * (1.0 + TOLERANCIA_PRESUPUESTO_PCT))) if presupuesto > 0 else 0,
+        "tolerancia_presupuesto_pct": int(round(TOLERANCIA_PRESUPUESTO_PCT * 100)),
         "costo_caja_semanal": compras["costo_caja_total"],
         "costo_proporcional_semanal": compras["costo_proporcional_total"],
         "ahorro_despensa_semanal": compras.get("ahorro_despensa_total", 0),
         "items_sin_precio": compras["items_sin_precio"],
-        "presupuesto_cumplido": (presupuesto <= 0) or (compras["costo_caja_total"] <= presupuesto),
+        "presupuesto_cumplido": (presupuesto <= 0) or (compras["costo_caja_total"] <= int(round(presupuesto * (1.0 + TOLERANCIA_PRESUPUESTO_PCT)))),
         "ajustes_automaticos": ajustes,
         "dias": dias_finales,
     }
@@ -1753,7 +1994,12 @@ def importar_recetas_desde_datos(data, db_path: Path = db.DB_PATH) -> dict:
             nombre = str(r.get("nombre", "")).strip()
             tipo = str(r.get("tipo_comida", "almuerzo")).strip().lower()
             energia = str(r.get("energia", "normal")).strip().lower()
-            ings = r.get("ingredientes") or []
+            ings_raw = r.get("ingredientes") or []
+            try:
+                import normalizador_recetas as _nr
+                ings = [x for x in (_nr.normalizar_ingrediente_item(it) for it in ings_raw) if x]
+            except Exception:
+                ings = ings_raw
             pasos = str(r.get("pasos", "")).strip()
 
             kcal = int(round(float(r.get("kcal", 0) or 0)))

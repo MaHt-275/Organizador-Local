@@ -20,4 +20,9 @@ organizador_movil/.flutter-plugins
 organizador_movil/.flutter-plugins-dependencies
 organizador_movil/android/.gradle/
 organizador_movil/android/local.properties
-*.apk
+*.apk*.db
+*.bak*
+*.orig
+*.rej
+__pycache__/
+*_respaldo_*
